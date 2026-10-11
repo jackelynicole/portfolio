@@ -1,13 +1,28 @@
 <script lang="ts">
-	import './layout.css';
-	import favicon from '#lib/assets/favicon.svg';
-	import type { LayoutProps } from './$types';
+  import './layout.css';
+  import { page } from '$app/state';
+  import Navigation from '../lib/components/Navigation.svelte';
 
-	let { children }: LayoutProps = $props();
+  const { children } = $props();
 </script>
 
-<svelte:head>
-	<link rel="icon" href={favicon} />
-</svelte:head>
 
-{@render children()}
+<div class="app grid min-h-screen">
+  <Navigation currentPath={page.url.pathname} />
+  
+  <main class="page">
+  {@render children()}
+  </main>
+</div>
+
+<style>
+  .app {
+    grid-template-columns: clamp(350px, 20vw, 375px) minmax(0, 1fr);
+  }
+
+  @media (max-width: 700px) {
+    .app {
+      display: block;
+    }
+  }
+</style>
