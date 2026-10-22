@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PageHeader from '../../lib/components/PageHeader.svelte';
 </script>
 
 <svelte:head>
@@ -6,5 +7,12 @@
   <meta name="description" content="About page for Jackelyn Toral Portfolio." />
 </svelte:head>
 
-<h1 class="about p-5">About</h1>
+<section class="about">
+  <PageHeader section="About" />
+  <div class="about p-5 ">
+  
+
+  </div>
+</section>
+
 
