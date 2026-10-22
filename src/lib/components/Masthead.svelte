@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Clock from './Clock.svelte';
   import type { Weather } from '../data/weather.ts';
+  import Clock from './Clock.svelte';
 
   interface Props {
     title?: string;
@@ -21,27 +21,25 @@
 </script>
 
 <section class="@container flex flex-col gap-3 p-5 pb-10 bg-[#e9e8e5dd] dark:bg-[#3e3a36dd] border-[0.8px] border-[light-dark(#3c352a,#908f8a)]">
-    <div lang="en" class="grid gap-5 @4xl:grid-cols-[1fr_auto_1fr]">
-        <h1 class="text-center text-6xl font-light tracking-tighter uppercase  @4xl:col-start-2 text-[#3c352a] dark:text-[#cfcabd]">
-            {title}
-        </h1>
-
-        
-    </div>
-    {#if weather}
-  <div class="py-2 text-justify">
-    <p class="font-semibold uppercase text-[#3c352a] dark:text-[#cfcabd]">The Weather</p>
-    <p class="italic">
-      <strong class="font-semibold  text-[#3c352a] dark:text-[#cfcabd]">Forecast for Detroit, MI.</strong>
-      Today, {weather.today.summary}, high {weather.today.high}, low {weather.today.low},
-      gusts up to {weather.today.gusts} mph. Tomorrow, {weather.tomorrow.summary},
-      high {weather.tomorrow.high}, low {weather.tomorrow.low}.
-    </p>
+  <div class="banner text-center ">
+    <h1 class="text-4xl font-normal tracking-tighter uppercase  @4xl:col-start-2 text-[#3c352a] dark:text-[#cfcabd]">
+      {title}
+    </h1>
+    <p class="text-[0.9rem] uppercase"><Clock showTime={false} /></p>
   </div>
-{/if}
-    <p class="text-left text-[0.9rem] uppercase"><Clock /></p>
-    <hr class="border-t-5 text-[#3c352a] dark:text-[#cfcabd]" />
-    <h2 class="text-5xl font-normal italic  text-[#3c352a] dark:text-[#cfcabd]">
+  {#if weather}
+
+  <p class="italic">
+    <strong class="font-medium  text-[#3c352a] dark:text-[#cfcabd]">Forecast for Detroit, MI.</strong>
+    Today, {weather.today.summary}, high {weather.today.high}, low {weather.today.low},
+    gusts up to {weather.today.gusts} mph. Tomorrow, {weather.tomorrow.summary},
+    high {weather.tomorrow.high}, low {weather.tomorrow.low}.
+  </p>
+   
+  {/if}
+    
+  <hr class="border-t text-[#3c352a] dark:text-[#cfcabd]" />
+    <h2 class="text-4xl font-medium italic  text-[#3c352a] dark:text-[#cfcabd]">
         {headline}
     </h2>
     <div lang="en" class="columns-1 gap-5 sm:columns-2 lg:columns-4">

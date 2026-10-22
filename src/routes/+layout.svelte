@@ -2,6 +2,7 @@
   import './layout.css';
   import { page } from '$app/state';
   import Navigation from '../lib/components/Navigation.svelte';
+  import CursorLabel from '#lib/components/CursorLabel.svelte';
 
   const { children } = $props();
 </script>
@@ -9,7 +10,7 @@
 
 <div class="app grid min-h-screen">
   <Navigation currentPath={page.url.pathname} />
-  
+  <CursorLabel />
   <main class="page">
   {@render children()}
   </main>

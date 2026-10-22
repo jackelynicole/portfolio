@@ -1,6 +1,7 @@
 <script lang="ts">
   import ProjectCard from '#lib/components/ProjectCard.svelte';
   import { projects } from '#lib/data/projects.ts';
+  import PageHeader from '../../lib/components/PageHeader.svelte';
 </script>
 
 <svelte:head>
@@ -8,11 +9,16 @@
   <meta name="description" content="Work page for Jackelyn Toral's portfolio." />
 </svelte:head>
 
-<h1 class="sr-only">Work</h1>
+<section class="work-grid">
+  <div class="sticky top-0 right-0 left-0 z-10 sm:left-[clamp(350px,20vw,375px)]">
+        <PageHeader section="work" />
+    </div>
+  <div class="p-5">
+    <div class="grid grid-cols-1 gap-5 min-[444px]:grid-cols-2">
+      {#each projects as project (project.slug)}
+        <ProjectCard {project}/>
+      {/each}
+    </div>
+  </div>
+</section>
 
-
-<div class="p-5 grid grid-cols-1 gap-5 min-[444px]:grid-cols-2">
-  {#each projects as project (project.slug)}
-    <ProjectCard {project} />
-  {/each}
-</div>
