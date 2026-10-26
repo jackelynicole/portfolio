@@ -1,3 +1,5 @@
+<img src="lily-of-the-valley.png" alt="alt text" width="44" height="44">
+
 # Jackelyn Toral Portfolio
 
 Personal portfolio for my UX/UI design research and product strategy work. Developed using Svelte.
@@ -15,7 +17,9 @@ TypeScript
 Vercel
 Vite
 Storybook
-Tailwind CSS
+Tailwind
+GSAP
+Open-Meteo
 ```
 
 ## Getting Started

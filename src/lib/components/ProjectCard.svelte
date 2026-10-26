@@ -28,8 +28,6 @@
       <h2 class="project-card-title font-medium text-xl/5  text-[#3c352a] dark:text-[#cfcabd]">{project.title}</h2>
       <p class="m-0 pt-1">{project.summary}</p>
     </div>
-    
-    <!-- <p class="project-card-link font-light uppercase text-sm mt-auto" aria-hidden="true">Read More</p> -->
   </div>
   </a>
 </section>
@@ -41,20 +39,4 @@
     width: 100%;
     height: auto;
   }
-
-  /* .project-card-image.is-gray {
-    filter: grayscale(1);
-    transition: filter 400ms ease;
-  }
-
-  .project-card:hover .project-card-image.is-gray,
-  .project-card:focus-within .project-card-image.is-gray {
-    filter: grayscale(0);
-  }
-
-  @media (hover: none) {
-    .project-card-image.is-gray {
-      filter: none;
-    }
-  } */
 </style>

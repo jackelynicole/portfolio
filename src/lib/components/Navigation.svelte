@@ -18,7 +18,7 @@
       <a class="heading-link" href="/">Jackelyn Toral</a>
     </div>
     <div class="nav-bio">
-      <p>UX/UI Designer and Brand Strategy</p>
+      <p>Product Designer & Brand Strategist</p>
       <p>Detroit, MI</p>
     </div>
   </header>
@@ -71,7 +71,7 @@
                   >
                     <span>({i + 1})</span>
                     <span>
-                      <span class="text-[#3c352a] dark:text-[#cfcabd]">{project.title} </span>
+                      <span class="text-[#3c352a] dark:text-[#cfcabd]">{project.name} </span>
                       <span class="block text-sm font-light text-[#3c352a] dark:text-[#aba9a5]">{project.label}</span>
                     </span>
                   </a>
@@ -107,16 +107,6 @@
 </nav>
 
 <style>
-  /* .heading-link:hover,
-  .heading-link:focus-visible,
-  .nav-link:hover,
-  .nav-link:focus-visible,
-  .email-link:hover,
-  .email-link:focus-visible {
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  } */
-
   .lily-of-the-valley-svg {
     height: 45px;
   }
