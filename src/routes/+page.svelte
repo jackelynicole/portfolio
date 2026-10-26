@@ -5,6 +5,8 @@
   import ProjectCard from '#lib/components/ProjectCard.svelte';
   import { projects } from '#lib/data/projects.ts';
   import PageHeader from '../lib/components/PageHeader.svelte';
+ 
+
 
   const { data } = $props();
   const featured = projects.filter((p) => p.featured);
@@ -66,6 +68,7 @@
     <div class="pb-5">
       <Masthead weather={data.weather} />
     </div>
+
 
     <div class="px-5 pt-5 pb-5 bg-[#e9e8e5dd] dark:bg-[#3e3a36dd] border-[0.8px] border-[light-dark(#3c352a,#908f8a)]">
       <p class="font-medium text-2xl text-[#3c352a] dark:text-[#cfcabd]">Featured Projects</p>

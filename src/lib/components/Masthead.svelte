@@ -1,7 +1,8 @@
 <script lang="ts">
   import type { Weather } from '../data/weather.ts';
   import Clock from './Clock.svelte';
-
+  import TickerLine from './TickerLine.svelte';
+  
   interface Props {
     title?: string;
     headline?: string;
@@ -20,8 +21,8 @@
   }: Props = $props();
 </script>
 
-<section class="@container flex flex-col gap-3 p-5 pb-10 bg-[#e9e8e5dd] dark:bg-[#3e3a36dd] border-[0.8px] border-[light-dark(#3c352a,#908f8a)]">
-  <div class="banner text-center ">
+<section class="@container flex flex-col gap-3 p-5 bg-[#e9e8e5dd] dark:bg-[#3e3a36dd] border-[0.8px] border-[light-dark(#3c352a,#908f8a)]">
+  <div class="banner text-center">
     <h1 class="text-4xl font-normal tracking-tighter uppercase  @4xl:col-start-2 text-[#3c352a] dark:text-[#cfcabd]">
       {title}
     </h1>
@@ -30,21 +31,22 @@
   {#if weather}
 
   <p class="italic">
-    <strong class="font-medium  text-[#3c352a] dark:text-[#cfcabd]">Forecast for Detroit, MI.</strong>
+    <strong class="font-semibold  text-[#3c352a] dark:text-[#cfcabd]">Forecast for Detroit, MI.</strong>
     Today, {weather.today.summary}, high {weather.today.high}, low {weather.today.low},
     gusts up to {weather.today.gusts} mph. Tomorrow, {weather.tomorrow.summary},
     high {weather.tomorrow.high}, low {weather.tomorrow.low}.
   </p>
    
   {/if}
+
+  <TickerLine />
     
-  <hr class="border-t text-[#3c352a] dark:text-[#cfcabd]" />
-    <h2 class="text-4xl font-medium italic  text-[#3c352a] dark:text-[#cfcabd]">
-        {headline}
-    </h2>
-    <div lang="en" class="columns-1 gap-5 sm:columns-2 lg:columns-4">
-        {#each body as paragraph}
-            <p class="indent-8 text-justify hyphens-auto">{paragraph}</p>
-        {/each}
-    </div>
+  <h2 class="text-4xl font-medium italic  text-[#3c352a] dark:text-[#cfcabd]">
+    {headline}
+  </h2>
+  <div lang="en" class="columns-1 gap-5 sm:columns-2 lg:columns-4">
+    {#each body as paragraph (paragraph)}
+      <p class="indent-8 text-justify hyphens-auto">{paragraph}</p>
+    {/each}
+  </div>
 </section>

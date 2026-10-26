@@ -8,11 +8,11 @@
 </script>
 
 
-<div class="app grid min-h-screen">
+<div class="app min-h-screen sm:grid sm:grid-cols-[clamp(350px,20vw,375px)_minmax(0,1fr)]">
   <Navigation currentPath={page.url.pathname} />
   <CursorLabel />
-  <main class="page">
-  {@render children()}
+  <main class="page min-w-0">
+    {@render children()}
   </main>
 </div>
 
