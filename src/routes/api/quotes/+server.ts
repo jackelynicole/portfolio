@@ -1,9 +1,21 @@
 import { json } from '@sveltejs/kit';
-import { loadEnv } from 'vite';
 
-const env = loadEnv(process.env.NODE_ENV ?? 'development', process.cwd(), '');
-const FMP_KEY = process.env.FMP_KEY ?? env.FMP_KEY;
-const FRED_KEY = process.env.FRED_KEY ?? env.FRED_KEY;
+async function getKeys() {
+  let fmp = process.env.FMP_KEY;
+  let fred = process.env.FRED_KEY;
+
+  if ((!fmp || !fred) && import.meta.env.DEV) {
+    const { loadEnv } = await import('vite');
+    const env = loadEnv('development', process.cwd(), '');
+    fmp ??= env.FMP_KEY;
+    fred ??= env.FRED_KEY;
+  }
+  return { fmp, fred };
+}
+
+// const env = loadEnv(process.env.NODE_ENV ?? 'development', process.cwd(), '');
+// const FMP_KEY = process.env.FMP_KEY ?? env.FMP_KEY;
+// const FRED_KEY = process.env.FRED_KEY ?? env.FRED_KEY;
 
 type Item = { symbol: string; name: string; price: number; pct: number; yield?: boolean };
 
@@ -62,10 +74,10 @@ function secondsToNextSlot(now = new Date()) {
   return 3600;
 }
 
-async function fred(f: typeof fetch, s: (typeof FRED)[number]): Promise<Item> {
+async function fred(f: typeof fetch, s: (typeof FRED)[number], key?: string): Promise<Item> {
   const url =
     `https://api.stlouisfed.org/fred/series/observations?series_id=${s.id}` +
-    `&api_key=${FRED_KEY}&file_type=json&sort_order=desc&limit=10`;
+    `&api_key=${key}&file_type=json&sort_order=desc&limit=10`;
   const r = await f(url);
   if (!r.ok) throw new Error(`FRED ${s.id} ${r.status}: ${await r.text()}`);
   const { observations } = await r.json();
@@ -75,8 +87,8 @@ async function fred(f: typeof fetch, s: (typeof FRED)[number]): Promise<Item> {
   return { symbol: s.id, name: s.name, price: latest, pct: ((latest - prev) / prev) * 100, yield: s.yield };
 }
 
-async function stock(f: typeof fetch, symbol: string): Promise<Item> {
-  const r = await f(`https://financialmodelingprep.com/stable/quote?symbol=${symbol}&apikey=${FMP_KEY}`);
+async function stock(f: typeof fetch, symbol: string, key?: string): Promise<Item> {
+  const r = await f(`https://financialmodelingprep.com/stable/quote?symbol=${symbol}&apikey=${key}`);
   if (!r.ok) throw new Error(`FMP ${symbol} ${r.status}: ${await r.text()}`);
   const [q] = await r.json();
   return { symbol, name: symbol, price: q.price, pct: q.changePercentage };
@@ -86,23 +98,31 @@ const store = new Map<string, Item>();
 let lastSlot = '';
 
 export async function GET({ fetch, setHeaders }) {
-  const slot = currentSlot();
-  setHeaders({
-    'cache-control': `public, s-maxage=${secondsToNextSlot()}, stale-while-revalidate=3600`,
-  });
+  try {
+    const { fmp, fred: fredKey } = await getKeys();
+    const slot = currentSlot();
 
-  if (slot !== lastSlot) {
-    lastSlot = slot;
-
-    const results = await Promise.allSettled([
-      ...FRED.map((s) => fred(fetch, s)),
-      ...STOCKS.map((s) => stock(fetch, s)),
-    ]);
-    for (const r of results) {
-      if (r.status === 'fulfilled') store.set(r.value.symbol, r.value);
-      else console.error(String(r.reason));
+    if (slot !== lastSlot) {
+      lastSlot = slot;
+      const results = await Promise.allSettled([
+        ...FRED.map((s) => fred(fetch, s, fredKey)),
+        ...STOCKS.map((s) => stock(fetch, s, fmp)),
+      ]);
+      for (const r of results) {
+        if (r.status === 'fulfilled') store.set(r.value.symbol, r.value);
+        else console.error(String(r.reason));
+      }
     }
-  }
 
-  return json(ORDER.map((s) => store.get(s)).filter(Boolean));
+    const data = ORDER.map((s) => store.get(s)).filter(Boolean);
+    if (data.length) {
+      setHeaders({
+        'cache-control': `public, s-maxage=${secondsToNextSlot()}, stale-while-revalidate=3600`,
+      });
+    }
+    return json(data);
+  } catch (err) {
+    console.error(err);
+    return json([]);
+  }
 }
