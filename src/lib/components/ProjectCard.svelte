@@ -4,9 +4,13 @@
 
   interface Props {
     project: Project;
+    distort?: boolean;
   }
 
-  const { project }: Props = $props();
+  const { project, distort = true }: Props = $props();
+
+  const noop = () => {};
+  const effect = distort ? hoverDistort : noop;
 </script>
 
 <section class="project-card flex flex-col bg-[#e9e8e5] dark:bg-[#3e3a36] text-[#3c352a] dark:text-[#aba9a5] border-[0.8px] border-[light-dark(#3c352a,#908f8a)]">
@@ -14,7 +18,7 @@
   {#if project.image}
     <div
       class="project-card-image relative overflow-hidden"
-      use:hoverDistort={{ src: project.image }}
+      use:effect={{ src: project.image }}
     >
       <img class="block h-auto w-full" src={project.image} alt="" loading="lazy" />
     </div>

@@ -23,7 +23,7 @@
 
 <section class="@container flex flex-col gap-3 p-5 bg-[#e9e8e5dd] dark:bg-[#3e3a36dd] border-[0.8px] border-[light-dark(#3c352a,#908f8a)]">
   <div class="banner text-center">
-    <h1 class="text-4xl font-normal tracking-tighter uppercase  @4xl:col-start-2 text-[#3c352a] dark:text-[#cfcabd]">
+    <h1 class="text-3xl font-normal tracking-tighter uppercase  @4xl:col-start-2 text-[#3c352a] dark:text-[#cfcabd]">
       {title}
     </h1>
     <p class="text-[0.9rem] uppercase"><Clock showTime={false} /></p>
@@ -41,7 +41,7 @@
 
   <TickerLine />
     
-  <h2 class="text-4xl font-medium italic  text-[#3c352a] dark:text-[#cfcabd]">
+  <h2 class="text-5xl font-medium italic  text-[#3c352a] dark:text-[#cfcabd]">
     {headline}
   </h2>
   <div lang="en" class="columns-1 gap-5 sm:columns-2 lg:columns-4">

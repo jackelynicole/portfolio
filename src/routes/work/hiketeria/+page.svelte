@@ -39,13 +39,14 @@
     </div>
 
     <div class="p-5">
-        <p class="heading text-6xl text-justify font-medium uppercase tracking-tight  text-[#3c352a] dark:text-[#cfcabd]">Hiketeria</p>
-        <div class="subheading font-semibold flex italic justify-between pt-2">
-            <p>Detroit</p>
-            <p>February 2026 - Present</p>
+        <p class="heading text-5xl leading-14 font-normal italic tracking-tight text-[#3c352a] dark:text-[#cfcabd]">Coming Soon</p>
+        <div class="subheading pb-5 font-medium flex italic justify-between pt-2">
+            <p>Detroit, MI</p>
+            <p>2026</p>
         </div>
 
-        <enhanced:img class="pt-5" src={hiketeria} alt="Boca del diablo hero image" />
+        <enhanced:img class="border-[0.8px] border-[light-dark(#3c352a,#908f8a)]" src={hiketeria} alt="Boca del diablo hero image" />
+         <p class="pt-5 italic">Check back for an update</p>
     </div>
         
 
