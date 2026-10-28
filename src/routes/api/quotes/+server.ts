@@ -13,10 +13,6 @@ async function getKeys() {
   return { fmp, fred };
 }
 
-// const env = loadEnv(process.env.NODE_ENV ?? 'development', process.cwd(), '');
-// const FMP_KEY = process.env.FMP_KEY ?? env.FMP_KEY;
-// const FRED_KEY = process.env.FRED_KEY ?? env.FRED_KEY;
-
 type Item = { symbol: string; name: string; price: number; pct: number; yield?: boolean };
 
 const FRED = [

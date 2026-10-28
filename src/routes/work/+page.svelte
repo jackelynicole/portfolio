@@ -2,6 +2,7 @@
   import ProjectCard from '#lib/components/ProjectCard.svelte';
   import { projects } from '#lib/data/projects.ts';
   import PageHeader from '../../lib/components/PageHeader.svelte';
+  import { revealOnScroll } from '#lib/actions/revealOnScroll.ts';
 </script>
 
 <svelte:head>
@@ -14,9 +15,9 @@
         <PageHeader section="work" />
     </div>
   <div class="p-5">
-    <div class="grid grid-cols-1 gap-5 min-[444px]:grid-cols-2">
+    <div use:revealOnScroll class="grid grid-cols-1 gap-5 min-[444px]:grid-cols-2">
       {#each projects as project (project.slug)}
-        <ProjectCard {project}/>
+        <ProjectCard {project} distort={false}/>
       {/each}
     </div>
   </div>

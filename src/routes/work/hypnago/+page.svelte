@@ -11,11 +11,11 @@
 <section class="hypnago">
     <PageHeader section="hypnago" />
     <div class="p-5">
-        <p class="heading text-6xl text-justify font-medium uppercase italic tracking-tight text-[#3c352a] dark:text-[#cfcabd]">Approaching creative endeavors through the lens of hynagogia</p>
-        <div class="subheading italic font-semibold flex justify-between pt-2">
+        <p class="heading text-5xl leading-14 font-normal tracking-tight text-[#3c352a] dark:text-[#cfcabd]">Approaching Creative Endeavors Through the Lens of Hynagogia</p>
+        <div class="subheading pb-5 italic font-medium flex justify-between pt-2">
             <p>Apple Developer Academy</p>
-            <p>February 2026 - Present</p>
+            <p>April 2024 - June 2024</p>
         </div>
-        <enhanced:img class="pt-5 border-[light-dark(#3c352a,#908f8a)]" src={hypnago} alt="Hypnago hero image" />
+        <enhanced:img class="border-[0.8px] border-[light-dark(#3c352a,#908f8a)]" src={hypnago} alt="Hypnago hero image" />
     </div>
 </section>

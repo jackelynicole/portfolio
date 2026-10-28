@@ -15,7 +15,7 @@
 <nav class="navbar relative flex sm:sticky sm:top-0 sm:h-dvh top-0 h-dvh flex-col bg-[#d9d9d9] dark:bg-[#282723] border-r-[0.8px] border-r-[light-dark(#3c352a,#908f8a)]">
   <header class="p-5">
     <div class="headline font-semibold uppercase text-[#3c352a] dark:text-[#cfcabd]">
-      <a class="heading-link" href="/">Jackelyn Toral</a>
+      <a class="heading-link hover:underline" href="/">Jackelyn Toral</a>
     </div>
     <div class="nav-bio">
       <p>Product Designer & Brand Strategist</p>

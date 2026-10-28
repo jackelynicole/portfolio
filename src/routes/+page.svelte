@@ -5,48 +5,10 @@
   import ProjectCard from '#lib/components/ProjectCard.svelte';
   import { projects } from '#lib/data/projects.ts';
   import PageHeader from '../lib/components/PageHeader.svelte';
- 
-
+  import { revealOnScroll } from '../lib/actions/revealOnScroll';
 
   const { data } = $props();
   const featured = projects.filter((p) => p.featured);
-
-  let grid: HTMLDivElement;
-
-  onMount(() => {
-    let cleanup = () => {};
-
-    (async () => {
-      const { gsap } = await import('gsap');
-      const { ScrollTrigger } = await import('gsap/ScrollTrigger');
-      gsap.registerPlugin(ScrollTrigger);
-
-      const mm = gsap.matchMedia();
-
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const cards = grid.querySelectorAll('.project-card');
-
-        gsap.set(cards, { opacity: 0, y: 30 });
-
-        ScrollTrigger.batch(cards, {
-          start: 'top 90%',
-          once: true,
-          onEnter: (batch) =>
-            gsap.to(batch, {
-              opacity: 1,
-              y: 0,
-              stagger: 0.1,
-              duration: 1,
-              ease: 'sine.out',
-            }),
-        });
-      });
-
-      cleanup = () => mm.revert();
-    })();
-
-    return () => cleanup();
-  });
 </script>
 
 <svelte:head>
@@ -72,7 +34,7 @@
 
     <div class="px-5 pt-5 pb-5 bg-[#e9e8e5dd] dark:bg-[#3e3a36dd] border-[0.8px] border-[light-dark(#3c352a,#908f8a)]">
       <p class="font-medium text-2xl text-[#3c352a] dark:text-[#cfcabd]">Featured Projects</p>
-      <div bind:this={grid} class="grid grid-cols-1 gap-5 pt-2 min-[444px]:grid-cols-2">
+      <div use:revealOnScroll class="grid grid-cols-1 gap-5 pt-2 min-[444px]:grid-cols-2">
         {#each featured as project (project.slug)}
           <ProjectCard {project} />
         {/each}
