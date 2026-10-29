@@ -36,21 +36,22 @@
 
 {#if quotes.length}
   <div
-    class="relative w-0 min-w-full overflow-x-auto border-y-[0.8px] border-[light-dark(#3c352a,#908f8a)] py-4 text-sm uppercase lining-nums scrollbar-none [&::-webkit-scrollbar]:hidden"
+    class="relative w-0 min-w-full overflow-x-auto border-y-[0.8px] border-[light-dark(#3c352a,#908f8a)] py-1 text-sm uppercase lining-nums scrollbar-none [&::-webkit-scrollbar]:hidden"
     role="region"
     aria-label="Market data, updated at open, midday and close"
   >
     <ul class="flex w-max min-w-full justify-between gap-x-7 font-[Jost]">
       {#each quotes as q (q.symbol)}
-        <li class="flex shrink-0 items-center gap-2 whitespace-nowrap">
+        <li class="flex shrink-0 items-center gap-1 whitespace-nowrap">
           <span class="font-medium text-[#3c352a] dark:text-[#cfcabd]">{q.name}</span>
           <span>{fmt.format(q.price)}{q.yield ? '%' : ''}</span>
-          <span class="flex items-center gap-2">
-            <ion-icon
-              name={q.pct >= 0 ? 'caret-up-sharp' : 'caret-down-sharp'}
-              class="text-xs {q.pct >= 0 ? 'text-green-700' : 'text-red-600'}"
+          <span class="flex items-center gap-1">
+            <span
+              class="material-symbols-outlined {q.pct >= 0 ? 'text-green-700' : 'text-red-600'}"
               aria-hidden="true"
-            ></ion-icon>
+            >
+              {q.pct >= 0 ? 'arrow_drop_up' : 'arrow_drop_down'}
+            </span>
             <span class="sr-only">{q.pct >= 0 ? 'up' : 'down'}</span>
             {fmt.format(Math.abs(q.pct))}%
           </span>

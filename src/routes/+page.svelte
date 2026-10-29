@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import heroHome from '#lib/assets/branding/hero-home.png';
   import Masthead from '#lib/components/Masthead.svelte';
   import ProjectCard from '#lib/components/ProjectCard.svelte';
