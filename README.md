@@ -1,9 +1,10 @@
-<img src="lily-of-the-valley.png" alt="alt text" width="44" height="44">
+<img src="src/lib/assets/branding/lily-of-the-valley.png" alt="Lily of the valley flower logo" width="44" height="44">
 
 # Jackelyn Toral Portfolio
 
 Personal portfolio for my UX/UI design research and product strategy work. Developed using Svelte.
 
+<img src="static/home-page.jpeg" alt="Portfolio home page with newspaper-style masthead">
 **Live Site:** https://jackelyntoral.com
 
 ## Frameworks
