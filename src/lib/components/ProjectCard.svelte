@@ -9,8 +9,8 @@
 
   const { project, distort = true }: Props = $props();
 
-  const noop = () => {};
-  const effect = distort ? hoverDistort : noop;
+  const noop = (_node: HTMLElement, _params?: { src: string }) => {};
+  const effect = $derived(distort ? hoverDistort : noop);
 </script>
 
 <section class="project-card flex flex-col bg-[#e9e8e5] dark:bg-[#3e3a36] text-[#3c352a] dark:text-[#aba9a5] border-[0.8px] border-[light-dark(#3c352a,#908f8a)]">

@@ -36,7 +36,7 @@
 
 {#if quotes.length}
   <div
-    class="relative w-0 min-w-full overflow-x-auto border-y-[0.8px] border-[light-dark(#3c352a,#908f8a)] py-1 text-sm uppercase lining-nums scrollbar-none [&::-webkit-scrollbar]:hidden"
+    class="relative w-0 min-w-full overflow-x-auto border-y-[0.8px] border-[light-dark(#3c352a,#908f8a)] py-2 text-sm uppercase lining-nums scrollbar-none [&::-webkit-scrollbar]:hidden"
     role="region"
     aria-label="Market data, updated at open, midday and close"
   >
