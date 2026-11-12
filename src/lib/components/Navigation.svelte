@@ -27,7 +27,7 @@
   <button
     type="button"
     class={[
-      'absolute top-5 z-10 hidden transition-all duration-300 sidebar:block text-[#6A6864] dark:text-[#8C8373]',
+      'absolute top-4 z-10 hidden transition-all duration-300 sidebar:block text-[#6A6864] dark:text-[#8C8373]',
       nav.collapsed ? 'left-1/2 -translate-x-1/2' : 'right-5',
     ]}
     aria-label={nav.collapsed ? 'Expand navigation' : 'Collapse navigation'}
@@ -54,11 +54,11 @@
     <div class="nav-menu-link flex flex-col whitespace-nowrap">
       {#each links as link (link.href)}
         {#if link.href === '/work'}
-          <a class="nav-item block border-y-[0.8px] px-5 py-5 sidebar:hidden" href={link.href}>{link.label}</a>
+          <a class="nav-item block  px-5 py-5 sidebar:hidden max-[555px]:py-4" href={link.href}>{link.label}</a>
           <div class="hidden w-full sidebar:block">
             <button
               type="button"
-              class="nav-item flex w-full items-center justify-between  px-5 py-5 text-left"
+              class="nav-item flex w-full items-center justify-between  px-5 py-5 text-left hover:italic"
               aria-expanded={workOpen}
               aria-controls="work-menu"
               onclick={() => (workOpen = !workOpen)}
@@ -80,19 +80,20 @@
             >
               <ol class="max-h-[max(10rem,calc(100dvh-26rem))] min-h-0 overflow-y-auto lining-nums">
                 <li class="border-b-[0.8px] border-b-[light-dark(#3c352a,#908f8a)]">
-                  <a class="nav-item grid grid-cols-[2rem_1fr] gap-x-2 px-5 py-3 border-t-[0.8px]" href="/work">
-                    <span>(0)</span>
+                  <a class="nav-item grid grid-cols-[2rem_1fr] gap-x-2 px-5 py-3 border-t-[0.8px] hover:italic" href="/work">
+                    <span class="font-light opacity-80">(0)</span>
                     <span>Archive</span>
                   </a>
                 </li>
                 {#each projects as project, i (project.slug)}
                   <li class="border-b-[0.8px] border-b-[light-dark(#3c352a,#908f8a)]">
-                    <a class="nav-item grid grid-cols-[2rem_1fr] gap-x-2 px-5 py-3" href={`/work/${project.slug}`}>
-                      <span>({i + 1})</span>
+                    <a class="nav-item grid grid-cols-[2rem_1fr] gap-x-2 px-5 py-3 hover:italic" href={`/work/${project.slug}`}>
+                      <span class="font-light opacity-80">({i + 1})</span>
                       <span>
                         {project.name}
                         <span class="block text-sm font-light opacity-80">{project.label}</span>
                       </span>
+                      
                     </a>
                   </li>
                 {/each}
@@ -100,12 +101,12 @@
             </div>
           </div>
         {:else}
-          <a class="nav-item block border-y-[0.8px] px-5 py-5" href={link.href}>{link.label}</a>
+          <a class="nav-item block border-y-[0.8px] px-5 py-5 max-[555px]:py-4 hover:italic" href={link.href}>{link.label}</a>
         {/if}
       {/each}
     </div>
 
-    <a class="nav-item block border-b-[0.8px] px-5 py-5" href="mailto:toral.jackelyn@gmail.com">Contact</a>
+    <a class="nav-item block border-b-[0.8px] px-5 py-5 max-[555px]:py-4 hover:italic" href="mailto:toral.jackelyn@gmail.com">Contact</a>
   </div>
 
   <picture>
@@ -126,7 +127,7 @@
   .nav-item { color: light-dark(#3c352a, #cfcabd); }
   .nav-item:hover,
   .nav-item:focus-visible {
-    color: light-dark(#aba9a5, #363537);
+    color: light-dark(#cfcabd, #3c352a);
     background-color: light-dark(#282723, #d8cdb9);
   }
 </style>

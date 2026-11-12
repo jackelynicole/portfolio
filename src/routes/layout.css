@@ -8,6 +8,7 @@
   color-scheme: light dark;
   color: light-dark(#363537, #ABA9A5);
   background-color: light-dark(#D9D9D9, #282723);
+  font-size: 1rem;
 }
 
 html, body {
