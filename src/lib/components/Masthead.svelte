@@ -39,4 +39,11 @@
   <h2 class="text-5xl font-medium italic max-[555px]:text-3xl text-[#3c352a] dark:text-[#cfcabd]">
     {headline}
   </h2>
+  <a
+    href="/about"
+    class="group flex items-center uppercase text-sm leading-1.5 text-[#6A6864] hover:text-[#3c352a] dark:text-[#8C8373] dark:hover:text-[#cfcabd]"
+  >
+    <span class="group-hover:underline group-hover:italic">Continued on about page</span>
+    <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+  </a>
 </section>

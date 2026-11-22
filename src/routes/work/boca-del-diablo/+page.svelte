@@ -1,5 +1,5 @@
 <script lang="ts">
-    import surpriseSurprise from '#lib/assets/hero-images/surprise-surprise.png';
+    import surpriseSurprise from '#lib/assets/hero-images/surprise-surprise.svg';
     import PageHeader from '../../../lib/components/PageHeader.svelte';
 </script>
 
@@ -19,7 +19,7 @@
             <p>2026</p>
         </div>
         
-        <enhanced:img class="border-[0.8px] border-[light-dark(#3c352a,#908f8a)]" src={surpriseSurprise} alt="Boca del diablo" />
+        <enhanced:img class="block w-full h-auto border-[0.8px] border-[light-dark(#3c352a,#908f8a)]" src={surpriseSurprise} alt="Boca del diablo" />
         <p class="pt-5 italic">Check back for an update</p>
     </div>
 </section>

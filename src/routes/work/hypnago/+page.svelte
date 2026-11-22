@@ -1,5 +1,5 @@
 <script lang="ts">
-    import hypnago from '#lib/assets/hero-images/hypnago.png';
+    import hypnago from '#lib/assets/hero-images/hypnago.svg';
     import PageHeader from '../../../lib/components/PageHeader.svelte';
 </script>
 
@@ -16,6 +16,6 @@
             <p>Apple Developer Academy</p>
             <p>April 2024 - June 2024</p>
         </div>
-        <enhanced:img class="border-[0.8px] border-[light-dark(#3c352a,#908f8a)]" src={hypnago} alt="Hypnago" />
+        <enhanced:img class="block w-full h-auto border-[0.8px] border-[light-dark(#3c352a,#908f8a)]" src={hypnago} alt="Hypnago" />
     </div>
 </section>
