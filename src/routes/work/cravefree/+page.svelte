@@ -1,5 +1,5 @@
 <script lang="ts">
-    import cravefree from '#lib/assets/hero-images/cravefree.png';
+    import cravefree from '#lib/assets/hero-images/cravefree.svg';
     import PageHeader from '../../../lib/components/PageHeader.svelte';
 </script>
 
@@ -18,6 +18,6 @@
             <p>Apple Developer Academy</p>
             <p>January - February 2024</p>
         </div>
-        <enhanced:img class="border-[0.8px] border-[light-dark(#3c352a,#908f8a)]" src={cravefree} alt="Cravefree" />
+        <enhanced:img class="block w-full h-auto border-[0.8px] border-[light-dark(#3c352a,#908f8a)]" src={cravefree} alt="Cravefree" />
     </div>
 </section>

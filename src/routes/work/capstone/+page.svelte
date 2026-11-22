@@ -1,5 +1,5 @@
 <script lang="ts">
-    import capstone from '#lib/assets/hero-images/capstone.png';
+    import capstone from '#lib/assets/hero-images/capstone.svg';
     import PageHeader from '../../../lib/components/PageHeader.svelte';
 </script>
 
@@ -16,6 +16,6 @@
             <p>Apple Developer Academy</p>
             <p>August 2024 - June 2025</p>
         </div>
-        <enhanced:img class="border-[0.8px] border-[light-dark(#3c352a,#908f8a)]" src={capstone} alt="Capstone" />
+        <enhanced:img class="block w-full h-auto border-[0.8px] border-[light-dark(#3c352a,#908f8a)]" src={capstone} alt="Capstone" />
     </div>
 </section>
