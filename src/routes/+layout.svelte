@@ -4,8 +4,13 @@
   import { nav } from '../lib/nav.svelte';
   import Navigation from '../lib/components/Navigation.svelte';
   import CursorLabel from '#lib/components/CursorLabel.svelte';
-
+  
   const { children } = $props();
+  const isCaseStudy = $derived(/^\/work\/[^/]+/.test(page.url.pathname));
+
+  $effect(() => {
+    nav.collapsed = isCaseStudy;
+  });
 </script>
 
 
