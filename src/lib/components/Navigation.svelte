@@ -22,7 +22,7 @@
 </script>
 
 <nav
-  class="navbar relative z-10 flex flex-col overflow-hidden border-b-[0.8px] border-b-[light-dark(#3c352a,#908f8a)] bg-[#d9d9d9] sidebar:sticky sidebar:top-0 sidebar:h-dvh sidebar:border-r-[0.8px] sidebar:border-b-0 sidebar:border-r-[light-dark(#3c352a,#908f8a)] dark:bg-[#282723]"
+  class="navbar relative z-10 flex flex-col overflow-hidden bg-[#d9d9d9] sidebar:sticky sidebar:top-0 sidebar:h-dvh sidebar:border-r-[0.8px] sidebar:border-b-0 sidebar:border-r-[light-dark(#3c352a,#908f8a)] dark:bg-[#282723]"
 >
   <button
     type="button"
@@ -46,7 +46,7 @@
         Jackelyn Toral
       </a>
       <div class="nav-bio">
-        <p>Product Designer &amp; Brand Strategist</p>
+        <p>Product Designer &amp; Concept Strategist</p>
         <p>Detroit, MI</p>
       </div>
     </header>
@@ -79,21 +79,20 @@
               inert={!workOpen}
             >
               <ol class="max-h-[max(10rem,calc(100dvh-26rem))] min-h-0 overflow-y-auto lining-nums">
-                <li class="border-b-[0.8px] border-b-[light-dark(#3c352a,#908f8a)]">
-                  <a class="nav-item grid grid-cols-[2rem_1fr] gap-x-2 px-5 py-3 border-t-[0.8px] hover:italic" href="/work">
+                <li class="border-t-[0.8px] border-t-[light-dark(#3c352a,#908f8a)]">
+                  <a class="nav-item grid grid-cols-[2rem_1fr] gap-x-2 px-5 py-3 hover:italic" href="/work">
                     <span class="font-light opacity-80">(0)</span>
                     <span>Archive</span>
                   </a>
                 </li>
                 {#each projects as project, i (project.slug)}
-                  <li class="border-b-[0.8px] border-b-[light-dark(#3c352a,#908f8a)]">
+                  <li class="border-t-[0.8px] border-t-[light-dark(#3c352a,#908f8a)]">
                     <a class="nav-item grid grid-cols-[2rem_1fr] gap-x-2 px-5 py-3 hover:italic" href={`/work/${project.slug}`}>
                       <span class="font-light opacity-80">({i + 1})</span>
                       <span>
                         {project.name}
                         <span class="block text-sm font-light opacity-80">{project.label}</span>
                       </span>
-                      
                     </a>
                   </li>
                 {/each}
@@ -101,7 +100,7 @@
             </div>
           </div>
         {:else}
-          <a class="nav-item block border-y-[0.8px] px-5 py-5 max-[555px]:py-4 hover:italic" href={link.href}>{link.label}</a>
+          <a class="nav-item block border-y-[0.8px] border-y-[light-dark(#3c352a,#908f8a)] px-5 py-5 max-[555px]:py-4 hover:italic" href={link.href}>{link.label}</a>
         {/if}
       {/each}
     </div>

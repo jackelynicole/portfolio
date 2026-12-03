@@ -20,7 +20,7 @@
       class="project-card-image relative overflow-hidden"
       use:effect={{ src: project.image }}
     >
-      <img class="block h-auto w-full" src={project.image} alt="" loading="lazy" />
+      <img class="block h-auto w-full" src={project.image} alt="" />
     </div>
   {/if}
   <div class="project-card-body flex flex-col flex-1 py-5 px-2 gap-4">

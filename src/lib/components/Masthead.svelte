@@ -24,14 +24,10 @@
     <p class="text-[0.9rem] uppercase"><Clock showTime={false} /></p>
   </div>
   {#if weather}
-
-  <p class="italic">
-    <strong class="font-semibold  text-[#3c352a] dark:text-[#cfcabd]">Forecast for Detroit, MI.</strong>
-    Today, {weather.today.summary}, high {weather.today.high}, low {weather.today.low},
-    gusts up to {weather.today.gusts} mph. Tomorrow, {weather.tomorrow.summary},
-    high {weather.tomorrow.high}, low {weather.tomorrow.low}.
-  </p>
-   
+    <p class="italic">
+      <strong class="font-semibold text-[#3c352a] dark:text-[#cfcabd]">Forecast for Detroit, MI.</strong>
+      {weather.sentences.join(' ')}
+    </p>
   {/if}
 
   <TickerLine />
