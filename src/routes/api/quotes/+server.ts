@@ -25,6 +25,8 @@ const FRED = [
 const STOCKS = ['AAPL', 'NVDA'];
 const ORDER = ['NASDAQCOM', 'SP500', 'DJIA', 'AAPL', 'NVDA', 'DGS10', 'DEXMXUS'];
 
+const TIMEOUT = 3000;
+
 const SLOTS = [
   { h: 9, m: 35 },
   { h: 12, m: 30 },
@@ -74,7 +76,7 @@ async function fred(f: typeof fetch, s: (typeof FRED)[number], key?: string): Pr
   const url =
     `https://api.stlouisfed.org/fred/series/observations?series_id=${s.id}` +
     `&api_key=${key}&file_type=json&sort_order=desc&limit=10`;
-  const r = await f(url);
+  const r = await f(url, { signal: AbortSignal.timeout(TIMEOUT) });
   if (!r.ok) throw new Error(`FRED ${s.id} ${r.status}: ${await r.text()}`);
   const { observations } = await r.json();
   const vals = observations.map((o: any) => parseFloat(o.value)).filter((v: number) => !isNaN(v));
@@ -84,7 +86,9 @@ async function fred(f: typeof fetch, s: (typeof FRED)[number], key?: string): Pr
 }
 
 async function stock(f: typeof fetch, symbol: string, key?: string): Promise<Item> {
-  const r = await f(`https://financialmodelingprep.com/stable/quote?symbol=${symbol}&apikey=${key}`);
+  const r = await f(`https://financialmodelingprep.com/stable/quote?symbol=${symbol}&apikey=${key}`, {
+    signal: AbortSignal.timeout(TIMEOUT),
+  });
   if (!r.ok) throw new Error(`FMP ${symbol} ${r.status}: ${await r.text()}`);
   const [q] = await r.json();
   return { symbol, name: symbol, price: q.price, pct: q.changePercentage };
@@ -99,7 +103,6 @@ export async function GET({ fetch, setHeaders }) {
     const slot = currentSlot();
 
     if (slot !== lastSlot) {
-      lastSlot = slot;
       const results = await Promise.allSettled([
         ...FRED.map((s) => fred(fetch, s, fredKey)),
         ...STOCKS.map((s) => stock(fetch, s, fmp)),
@@ -108,6 +111,7 @@ export async function GET({ fetch, setHeaders }) {
         if (r.status === 'fulfilled') store.set(r.value.symbol, r.value);
         else console.error(String(r.reason));
       }
+      if (results.some((r) => r.status === 'fulfilled')) lastSlot = slot;
     }
 
     const data = ORDER.map((s) => store.get(s)).filter(Boolean);
