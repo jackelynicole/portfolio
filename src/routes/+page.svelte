@@ -27,7 +27,7 @@
   <div class="p-5">
     <div class="h-[30dvh]"></div>
     <div class="pb-5">
-      <Masthead weather={data.weather} />
+      <Masthead weather={data.weather} quotes={data.quotes} />
     </div>
 
 

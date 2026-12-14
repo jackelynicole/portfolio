@@ -1,4 +1,5 @@
 import type { PageServerLoad } from './$types';
+import type { Quote } from '../lib/components/TickerLine.svelte';
 import { composeForecast, type OpenMeteoForecast, type Weather } from '../lib/data/weather';
 
 export const load: PageServerLoad = async ({ fetch, setHeaders }) => {
@@ -29,6 +30,10 @@ export const load: PageServerLoad = async ({ fetch, setHeaders }) => {
     precipitation_unit: 'inch',
   });
 
+  const quotes: Promise<Quote[]> = fetch('/api/quotes')
+    .then((r) => (r.ok ? r.json() : []))
+    .catch(() => []);
+
   try {
     const res = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`, {
       signal: AbortSignal.timeout(3000),
@@ -39,9 +44,9 @@ export const load: PageServerLoad = async ({ fetch, setHeaders }) => {
     setHeaders({ 'cache-control': 'public, max-age=1800' }); 
 
     const weather: Weather = { sentences: composeForecast(raw) };
-    return { weather };
+    return { weather, quotes };
   } catch (err) {
     console.error(err);
-    return { weather: null };
+    return { weather: null, quotes };
   }
 };

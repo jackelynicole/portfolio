@@ -1,18 +1,20 @@
 <script lang="ts">
   import type { Weather } from '../data/weather.ts';
   import Clock from './Clock.svelte';
-  import TickerLine from './TickerLine.svelte';
+  import TickerLine, { type Quote } from './TickerLine.svelte';
   
   interface Props {
     title?: string;
     headline?: string;
     weather?: Weather | null;
+    quotes?: Promise<Quote[]> | Quote[];
   }
 
   const {
     title = 'Ars Sans Ego',
     headline = 'Jackelyn is a research-driven product professional based in Detroit, MI.',
     weather = null,
+    quotes = [],
   }: Props = $props();
 </script>
 
@@ -30,7 +32,11 @@
     </p>
   {/if}
 
-  <TickerLine />
+  {#await quotes}
+    <TickerLine pending />
+  {:then q}
+    <TickerLine quotes={q} />
+  {/await}
     
   <h2 class="text-5xl font-medium italic max-[555px]:text-3xl text-[#3c352a] dark:text-[#cfcabd]">
     {headline}

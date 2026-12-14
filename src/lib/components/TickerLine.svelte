@@ -1,6 +1,4 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-
   export type Quote = {
     symbol: string;
     name: string;
@@ -11,30 +9,27 @@
 
   interface Props {
     quotes?: Quote[];
+    pending?: boolean;
   }
 
-  const { quotes: provided }: Props = $props();
-
-  let fetched = $state<Quote[]>([]);
-  const quotes = $derived(provided ?? fetched);
+  const { quotes = [], pending = false }: Props = $props();
 
   const fmt = new Intl.NumberFormat('en-US', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
-
-  onMount(async () => {
-    if (provided) return;
-    try {
-      const res = await fetch('/api/quotes');
-      if (res.ok) fetched = await res.json();
-    } catch {
-      // no data, no ticker
-    }
-  });
 </script>
 
-{#if quotes.length}
+{#if pending}
+  <div
+    class="border-y-[0.8px] border-[light-dark(#3c352a,#908f8a)] py-2 text-sm uppercase font-[Jost]"
+    aria-hidden="true"
+  >
+    <span class="invisible flex items-center gap-1">
+      &nbsp;<span class="material-symbols-outlined">arrow_drop_up</span>
+    </span>
+  </div>
+{:else if quotes.length}
   <div
     class="relative w-0 min-w-full overflow-x-auto border-y-[0.8px] border-[light-dark(#3c352a,#908f8a)] py-2 text-sm uppercase lining-nums scrollbar-none [&::-webkit-scrollbar]:hidden"
     role="region"
