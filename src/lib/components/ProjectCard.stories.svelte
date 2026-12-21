@@ -1,4 +1,4 @@
-<script module>
+<script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
   import ProjectCard from './ProjectCard.svelte';
   import { projects } from '../data/projects';
@@ -9,11 +9,9 @@
     tags: ['autodocs'],
   });
 
-  const bySlug = (slug) => projects.find((p) => p.slug === slug);
+  const bySlug = (slug: string) => projects.find((p) => p.slug === slug);
 </script>
 
-<Story name="Hiketeria" args={{ project: bySlug('hiketeria') }} />
-<Story name="Boca del Diablo" args={{ project: bySlug('boca-del-diablo') }} />
 <Story name="Capstone" args={{ project: bySlug('capstone') }} />
 <Story name="Hypnago" args={{ project: bySlug('hypnago') }} />
 <Story name="Garambullo" args={{ project: bySlug('garambullo') }} />

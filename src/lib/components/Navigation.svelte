@@ -22,19 +22,19 @@
 </script>
 
 <nav
-  class="navbar relative z-10 flex flex-col overflow-hidden bg-[#d9d9d9] sidebar:sticky sidebar:top-0 sidebar:h-dvh sidebar:border-r-[0.8px] sidebar:border-b-0 sidebar:border-r-[light-dark(#3c352a,#908f8a)] dark:bg-[#282723]"
+  class="navbar relative z-10 flex flex-col overflow-hidden bg-pagina sidebar:sticky sidebar:top-0 sidebar:h-dvh sidebar:border-r-[0.8px] sidebar:border-b-0 sidebar:border-r-linea"
 >
   <button
     type="button"
     class={[
-      'absolute top-4 z-10 hidden transition-all duration-300 sidebar:block text-[#6A6864] dark:text-[#8C8373]',
+      'absolute top-4 z-10 hidden transition-all duration-300 sidebar:block text-umbra',
       nav.collapsed ? 'left-1/2 -translate-x-1/2' : 'right-5',
     ]}
     aria-label={nav.collapsed ? 'Expand navigation' : 'Collapse navigation'}
     aria-expanded={!nav.collapsed}
     onclick={() => (nav.collapsed = !nav.collapsed)}
   >
-    <span class="material-symbols-outlined hover:text-[#3c352a] hover:dark:text-[#cfcabd]" aria-hidden="true">dock_to_right</span>
+    <span class="material-symbols-outlined hover:text-opus-illumina" aria-hidden="true">dock_to_right</span>
   </button>
 
   <div
@@ -42,11 +42,11 @@
     inert={nav.collapsed}
   >
     <header class="p-5 whitespace-nowrap sidebar:pr-14">
-      <a class="heading-link font-semibold text-[#3c352a] uppercase hover:underline dark:text-[#cfcabd]" href="/">
+      <a class="heading-link font-semibold text-opus-illumina uppercase hover:underline" href="/">
         Jackelyn Toral
       </a>
       <div class="nav-bio">
-        <p>Product Designer &amp; Concept Strategist</p>
+        <p>Product Designer &amp; UX Researcher</p>
         <p>Detroit, MI</p>
       </div>
     </header>
@@ -65,7 +65,7 @@
             >
               <span>{link.label}</span>
                 <span
-                  class="material-symbols-outlined transition-transform duration-300 text-[#6A6864] dark:text-[#8C8373] hover:text-[#cfcabd] hover:dark:text-[#3c352a]"
+                  class="material-symbols-outlined transition-transform duration-300 text-umbra hover:text-mutare-opus"
                   class:rotate-90={workOpen}
                   aria-hidden="true"
                 >keyboard_arrow_right</span>
@@ -79,14 +79,14 @@
               inert={!workOpen}
             >
               <ol class="max-h-[max(10rem,calc(100dvh-26rem))] min-h-0 overflow-y-auto lining-nums">
-                <li class="border-t-[0.8px] border-t-[light-dark(#3c352a,#908f8a)]">
+                <li class="border-t-[0.8px] border-t-linea">
                   <a class="nav-item grid grid-cols-[2rem_1fr] gap-x-2 px-5 py-3 hover:italic" href="/work">
                     <span class="font-light opacity-80">(0)</span>
                     <span>Archive</span>
                   </a>
                 </li>
                 {#each projects as project, i (project.slug)}
-                  <li class="border-t-[0.8px] border-t-[light-dark(#3c352a,#908f8a)]">
+                  <li class="border-t-[0.8px] border-t-linea">
                     <a class="nav-item grid grid-cols-[2rem_1fr] gap-x-2 px-5 py-3 hover:italic" href={`/work/${project.slug}`}>
                       <span class="font-light opacity-80">({i + 1})</span>
                       <span>
@@ -100,7 +100,7 @@
             </div>
           </div>
         {:else}
-          <a class="nav-item block border-y-[0.8px] border-y-[light-dark(#3c352a,#908f8a)] px-5 py-5 max-[555px]:py-4 hover:italic" href={link.href}>{link.label}</a>
+          <a class="nav-item block border-y-[0.8px] border-y-linea px-5 py-5 max-[555px]:py-4 hover:italic" href={link.href}>{link.label}</a>
         {/if}
       {/each}
     </div>
@@ -123,10 +123,10 @@
 </nav>
 
 <style>
-  .nav-item { color: light-dark(#3c352a, #cfcabd); }
+  .nav-item { color: var(--color-opus-illumina); }
   .nav-item:hover,
   .nav-item:focus-visible {
-    color: light-dark(#cfcabd, #3c352a);
-    background-color: light-dark(#282723, #d8cdb9);
+    color: var(--color-mutare-opus);
+    background-color: var(--color-mutare);
   }
 </style>

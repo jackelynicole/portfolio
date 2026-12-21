@@ -117,9 +117,9 @@
   class="pointer-events-none invisible fixed top-0 left-0 z-50"
   aria-hidden="true"
 >
-  <div bind:this={shape} class="absolute inset-0 rounded-xs bg-[#3c352a] dark:bg-[#cfcabd] border-[0.8px] border-[light-dark(#3c352a,#908f8a)]"></div>
+  <div bind:this={shape} class="absolute inset-0 rounded-xs bg-opus-illumina border-[0.8px] border-linea"></div>
   <span
-    class="relative block px-4 py-2 text-sm tracking-wide whitespace-nowrap text-[#e9e8e5] italic dark:text-[#282723]"
+    class="relative block px-4 py-2 text-sm tracking-wide whitespace-nowrap text-lux-50 italic dark:text-nox-750"
   >
     {label}
   </span>

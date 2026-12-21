@@ -1,4 +1,5 @@
 import type { Action } from 'svelte/action';
+import type { Texture } from 'three';
 
 const vert = `
   varying vec2 vUvCover;
@@ -66,7 +67,7 @@ export const hoverDistort: Action<HTMLElement, { src: string }> = (node, params)
     const geom = new THREE.PlaneGeometry(2, 2);
 
     const uniforms = {
-      uTexture: { value: null as THREE.Texture | null },
+      uTexture: { value: null as Texture | null },
       uTextureSize: { value: new THREE.Vector2(1, 1) },
       uQuadSize: { value: new THREE.Vector2(1, 1) },
       uTime: { value: 0 },
@@ -83,7 +84,7 @@ export const hoverDistort: Action<HTMLElement, { src: string }> = (node, params)
     scene.add(new THREE.Mesh(geom, mat));
 
     let needsRender = true;
-    let texture: THREE.Texture | undefined;
+    let texture: Texture | undefined;
 
     const layout = () => {
       const { width, height } = node.getBoundingClientRect();

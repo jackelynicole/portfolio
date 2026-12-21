@@ -24,30 +24,37 @@
     src={heroHome}
     alt=""
   />
-  <div class="p-5">
-    <div class="h-[30dvh]"></div>
-    <div class="pb-5">
+  <div class="grid gap-5 p-5">
+    <div class="h-[25dvh]"></div>
+    <div>
       <Masthead weather={data.weather} quotes={data.quotes} />
     </div>
-
-
-    <div class="px-5 pt-5 pb-5 bg-[#e9e8e5dd] dark:bg-[#3e3a36dd] border-[0.8px] border-[light-dark(#3c352a,#908f8a)]">
+    <div class="p-5 bg-tela border-[0.8px] border-linea">
       <div class="flex items-end justify-between">
-        <p class="text-2xl font-medium text-[#3c352a] dark:text-[#cfcabd]">Featured Projects</p>
-
+        <p class="text-2xl font-medium text-opus-illumina">Featured Projects</p>
         <a
           href="/work"
-          class="group flex items-center uppercase text-sm text-[#6A6864] hover:text-[#3c352a] dark:text-[#8C8373] dark:hover:text-[#cfcabd]"
+          class="group flex items-center uppercase text-sm text-umbra hover:text-opus-illumina"
         >
           <span class="group-hover:underline group-hover:italic">See all work</span>
           <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
         </a>
       </div>
-      <div use:revealOnScroll class="grid grid-cols-1 gap-5 pt-2 min-[444px]:grid-cols-2">
+      <div use:revealOnScroll class="grid grid-cols-2 gap-5 pt-2 max-[777px]:grid-cols-1">
         {#each featured as project (project.slug)}
           <ProjectCard {project} />
         {/each}
       </div>
+    </div>
+    <div class="p-5 bg-tela border-[0.8px] border-linea">
+      <p class="text-subcaput text-opus-illumina font-normal italic">Learn more about the design system behind this site</p>
+      <a
+        href="/work/design-system"
+        class="group flex items-center uppercase text-sm text-umbra hover:text-opus-illumina"
+      >
+        <span class="group-hover:underline group-hover:italic">Go to design system</span>
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+      </a>
     </div>
   </div>
 </section>

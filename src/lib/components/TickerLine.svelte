@@ -22,7 +22,7 @@
 
 {#if pending}
   <div
-    class="border-y-[0.8px] border-[light-dark(#3c352a,#908f8a)] py-2 text-sm uppercase font-[Jost]"
+    class="border-y-[0.8px] border-linea py-2 text-sm uppercase font-jost"
     aria-hidden="true"
   >
     <span class="invisible flex items-center gap-1">
@@ -31,14 +31,14 @@
   </div>
 {:else if quotes.length}
   <div
-    class="relative w-0 min-w-full overflow-x-auto border-y-[0.8px] border-[light-dark(#3c352a,#908f8a)] py-2 text-sm uppercase lining-nums scrollbar-none [&::-webkit-scrollbar]:hidden"
+    class="relative w-0 min-w-full overflow-x-auto border-y-[0.8px] border-linea py-2 text-sm uppercase lining-nums scrollbar-none [&::-webkit-scrollbar]:hidden"
     role="region"
     aria-label="Market data, updated at open, midday and close"
   >
-    <ul class="flex w-max min-w-full justify-between gap-x-7 font-[Jost]">
+    <ul class="flex w-max min-w-full justify-between gap-x-7 font-jost">
       {#each quotes as q (q.symbol)}
         <li class="flex shrink-0 items-center gap-1 whitespace-nowrap">
-          <span class="font-medium text-[#3c352a] dark:text-[#cfcabd]">{q.name}</span>
+          <span class="font-medium text-opus-illumina">{q.name}</span>
           <span>{fmt.format(q.price)}{q.yield ? '%' : ''}</span>
           <span class="flex items-center gap-1">
             <span
