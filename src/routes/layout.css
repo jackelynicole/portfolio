@@ -1,13 +1,14 @@
 @import 'tailwindcss';
+@import '../lib/tokens/tokens.css';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 @custom-variant sidebar (@media (min-width: 640px) and (min-height: 560px));
 
 :root {
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--font-cormorant);
   color-scheme: light dark;
-  color: light-dark(#363537, #ABA9A5);
-  background-color: light-dark(#D9D9D9, #282723);
+  color: var(--color-opus);
+  background-color: var(--color-pagina);
   font-size: 1rem;
 }
 

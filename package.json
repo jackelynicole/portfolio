@@ -4,7 +4,10 @@
 	"version": "0.0.1",
 	"type": "module",
 	"scripts": {
+		"tokens": "node scripts/tokens.js",
+		"predev": "npm run tokens",
 		"dev": "vite dev",
+		"prebuild": "npm run tokens",
 		"build": "vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
@@ -14,6 +17,7 @@
 		"format": "prettier --write .",
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run",
+		"prestorybook": "npm run tokens",
 		"storybook": "storybook dev -p 6006",
 		"build-storybook": "storybook build"
 	},

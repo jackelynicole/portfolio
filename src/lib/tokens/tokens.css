@@ -1,0 +1,108 @@
+
+
+@theme {
+  /* primitive */
+  --color-lux-50: #e9e8e5;
+  --color-lux-100: #d9d9d9;
+  --color-lux-150: #d8cdb9;
+  --color-lux-200: #cfcabd;
+  --color-lux-250: #aba9a5;
+  --color-lux-350: #908f8a;
+  --color-lux-400: #8c8373;
+  --color-nox-500: #6a6864;
+  --color-nox-600: #3e3a36;
+  --color-nox-650: #3c352a;
+  --color-nox-700: #363537;
+  --color-nox-750: #282723;
+  --color-sanguis-200: #e0afc6;
+  --color-sanguis-600: #80194b;
+  --font-cormorant: "Cormorant Garamond", serif;
+  --font-jost: Jost, sans-serif;
+  /* role */
+  --color-pagina-lux: #d9d9d9;
+  --color-pagina-nox: #282723;
+  --color-tela-lux: #e9e8e5e6;
+  --color-tela-nox: #3e3a36e6;
+  --color-charta-lux: #e9e8e5;
+  --color-charta-nox: #3e3a36;
+  --color-opus-lux: #aba9a5;
+  --color-opus-nox: #363537;
+  --color-opus-lux-maxima: #cfcabd;
+  --color-opus-nox-ater: #3c352a;
+  --color-umbra-lux: #8c8373;
+  --color-umbra-nox: #6a6864;
+  --color-linea-lux: #908f8a;
+  --color-linea-nox: #3c352a;
+  --color-mutare-lux: #d8cdb9;
+  --color-mutare-nox: #282723;
+  --color-mutare-opus-lux: #cfcabd;
+  --color-mutare-opus-nox: #3c352a;
+  --color-apex-sanguis-lux: #e0afc6;
+  --color-apex-sanguis-nox: #80194b;
+  --text-titulus: 3rem;
+  --text-titulus--line-height: 1;
+  --text-citatio: 2.25rem;
+  --text-citatio--line-height: 1.111;
+  --text-caput: 1.875rem;
+  --text-caput--line-height: 1.2;
+  --text-subcaput: 1.5rem;
+  --text-subcaput--line-height: 1.333;
+  --text-textus: 1.25rem;
+  --text-textus--line-height: 1.4;
+  --text-nota: 1.125rem;
+  --text-nota--line-height: 1.556;
+  --text-minor: 1rem;
+  --text-minor--line-height: 1.5;
+  --text-signum: 0.875rem;
+  --text-signum--line-height: 1.429;
+  --color-pagina: light-dark(#d9d9d9, #282723);
+  --color-tela: light-dark(#e9e8e5e6, #3e3a36e6);
+  --color-charta: light-dark(#e9e8e5, #3e3a36);
+  --color-opus: light-dark(#363537, #aba9a5);
+  --color-opus-illumina: light-dark(#3c352a, #cfcabd);
+  --color-umbra: light-dark(#6a6864, #8c8373);
+  --color-linea: light-dark(#3c352a, #908f8a);
+  --color-mutare: light-dark(#282723, #d8cdb9);
+  --color-mutare-opus: light-dark(#cfcabd, #3c352a);
+  --color-apex-sanguis: light-dark(#80194b, #e0afc6);
+}
+
+:root {
+  --size-xs: 0.75rem;
+  --size-sm: 0.875rem;
+  --size-base: 1rem;
+  --size-lg: 1.125rem;
+  --size-xl: 1.25rem;
+  --size-2xl: 1.5rem;
+  --size-3xl: 1.875rem;
+  --size-4xl: 2.25rem;
+  --size-5xl: 3rem;
+  --size-6xl: 3.75rem;
+  --leading-xs: 1.333;
+  --leading-sm: 1.429;
+  --leading-base: 1.5;
+  --leading-lg: 1.556;
+  --leading-xl: 1.4;
+  --leading-2xl: 1.333;
+  --leading-3xl: 1.2;
+  --leading-4xl: 1.111;
+  --leading-5xl: 1;
+  --leading-6xl: 1;
+  --weight-extralight: 200;
+  --weight-light: 300;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-7: 1.75rem;
+  --space-10: 2.5rem;
+  --space-14: 3.5rem;
+  --space-20: 5rem;
+  --space-30: 7.5rem;
+  --space-50: 12.5rem;
+  --linea-width: 0.8px;
+}

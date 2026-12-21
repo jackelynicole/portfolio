@@ -21,22 +21,11 @@
 </script>
 
 {#if picks.length}
-    <section class="border-t-[0.8px] border-[light-dark(#3c352a,#908f8a)]" aria-labelledby="more-work">
-        <!-- <p id="more-work" class="pt-2 text-2xl text-[#3c352a] dark:text-[#cfcabd]">Case Studies</p> -->
-
-        <!-- <ul class="py-4 grid grid-cols-2 gap-5 min-[601px]:gap-y-1 max-[600px]:grid-cols-1">
-            {#each picks as project (project.slug)}
-                <li class="text-lg/5 min-[601px]:row-span-3 min-[601px]:grid-rows-subgrid">
-                    <p class="self-start text-sm font-extralight uppercase">{project.label}</p>
-                    <p class="pt-1 self-end text-xl/7 font-medium">{project.name}</p>
-                    <p class="self-start">{project.summary}</p>
-                </li>
-            {/each}
-        </ul> -->
+    <section class="border-t-[0.8px] border-linea" aria-labelledby="more-work">
         <ul class="grid grid-cols-2 gap-5 py-4 min-[601px]:gap-y-1 max-[600px]:grid-cols-1">
             {#each picks as project (project.slug)}
                 <li class="group relative grid text-lg/5 min-[601px]:row-span-3 min-[601px]:grid-rows-subgrid">
-                    <p class="self-start text-sm font-extralight uppercase">{project.label}</p>
+                    <p class="self-start text-signum font-extralight font-jost uppercase">{project.label}</p>
                     <p class="self-end pt-1 text-2xl/7 font-medium">
                         <a
                             href={`/work/${project.slug}`}

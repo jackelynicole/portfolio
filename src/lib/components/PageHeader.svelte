@@ -13,7 +13,7 @@
   }
 </script>
 
-<section class="sticky top-0 flex flex-wrap justify-center text-[0.95rem] font-light tracking-tight uppercase p-5 border-b-[0.8px] bg-[#d9d9d9] dark:bg-[#282723]">
+<section class="sticky z-50 top-0 flex flex-wrap justify-center text-[0.95rem] font-light tracking-tight uppercase p-5 border-b-[0.8px] bg-pagina">
   {#if showBack}
     <button
       type="button"
@@ -24,7 +24,7 @@
       <span class="max-sm:sr-only hover:underline hover:italic">Back</span>
     </button>
   {/if}
-  <span>Jackelyn Toral<strong class="font-semibold p-2 ">{section}</strong> </span>
+  <span>Jackelyn Toral<strong class="font-semibold p-2 text-opus-illumina">{section}</strong> </span>
   <Clock />
 </section>
 

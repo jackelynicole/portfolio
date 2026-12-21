@@ -22,7 +22,7 @@
   onclick={(e) => {
     if (pressedBackdrop && e.target === dialog) open = false;
   }}
-  class="m-auto h-[80dvh] w-[80dvw] border-[0.8px] bg-[#e9e8e5] text-[#3c352a] backdrop:bg-[#4d0b2b84] dark:bg-[#4d0b2b] dark:text-[#cfcabd]"
+  class="m-auto h-[80dvh] w-[80dvw] border-[0.8px] bg-lux-50 text-opus-illumina backdrop:bg-[#4d0b2b84] dark:bg-[#4d0b2b]"
 >
   <div class="relative h-full w-full p-5">
     <button type="button" class="absolute top-5 right-5" aria-label="Close" onclick={() => (open = false)}>
