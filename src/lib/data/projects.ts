@@ -1,10 +1,10 @@
-import capstone from '../assets/hero-images/capstone.svg';
-import cravefree from '../assets/hero-images/cravefree.svg';
-import garambullo from '../assets/hero-images/garambullo.svg';
-import hypnago from '../assets/hero-images/hypnago.svg';
-import wayneMetro from '../assets/hero-images/wayne-metro.svg';
-import homeLux from '../assets/hero-images/home-lux.svg';
-import homeNox from '../assets/hero-images/home-nox.svg';
+import capstone from '../assets/hero-images/capstone.webp';
+import cravefree from '../assets/hero-images/cravefree.webp';
+import garambullo from '../assets/hero-images/garambullo.webp';
+import hypnago from '../assets/hero-images/hypnago.webp';
+import wayneMetro from '../assets/hero-images/wayne-metro.webp';
+import homeLux from '../assets/hero-images/home-lux.webp';
+import homeNox from '../assets/hero-images/home-nox.webp';
 
 export type Project = {
   slug: string;

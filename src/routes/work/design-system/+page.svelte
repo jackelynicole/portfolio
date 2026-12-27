@@ -1,6 +1,6 @@
 <script lang="ts">
-	import portfolioLux from '#lib/assets/branding/portfolio-lux.svg';
-  	import portfolioNox from '#lib/assets/branding/portfolio-nox.svg';
+	import portfolioLux from '#lib/assets/branding/portfolio-lux.webp';
+  	import portfolioNox from '#lib/assets/branding/portfolio-nox.webp';
 	import PageHeader from '#lib/components/PageHeader.svelte';
     import MoreProjects from '#lib/components/MoreProjects.svelte'
 	import tokens from '#lib/tokens/tokens.json';
@@ -31,7 +31,6 @@
 		}))
 		.filter((f) => f.steps.length > 0);
 
-
 	const tokenEntries = (group: unknown) =>
 		Object.entries(group as Group).filter(([k]) => !k.startsWith('$')) as [string, Token][];
 	const fontFamilies = tokenEntries(tokens.primitive.family).map(([name, t]) => {
@@ -60,7 +59,6 @@
 			};
 		});
 
-
 	const colorGroups = [
 		{ name: 'Surface', intro: 'Either routes or components, this is what content is overlayed on.' },
 		{ name: 'Text', intro: 'Three levels of emphasis: read it, read it first, or glance at it.' },
@@ -80,6 +78,7 @@
 		minor: 'Footnote',
 		signum: 'Label · Tags'
 	};
+
 	const typeRoles = Object.entries(tokens.role.typus)
 		.filter(([k]) => !k.startsWith('$'))
 		.map(([name, node]) => {
@@ -91,7 +90,6 @@
 				size: resolve({ $value: t.$value.fontSize }).hex,
 				leading: resolve({ $value: t.$value.lineHeight }).hex,
 				sample: typeSamples[name] ?? name,
-				// For the live specimen: the first weight and style listed are the default.
 				sampleWeight: u.weight.match(/\d+/)?.[0] ?? '400',
 				sampleItalic: u.style.startsWith('italic'),
 				sampleUpper: u.style.includes('uppercase'),

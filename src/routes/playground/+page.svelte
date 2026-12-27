@@ -1,5 +1,5 @@
 <script lang="ts">
-    import playGround from '#lib/assets/branding/play-hero.png';
+    import playGround from '#lib/assets/branding/play-hero.webp';
     import PageHeader from '../../lib/components/PageHeader.svelte';
     import spiralDark from '#lib/assets/oracles/spiral-dark.svg';
     import spiralLight from '#lib/assets/oracles/spiral-light.svg';
@@ -12,6 +12,7 @@
     import jackLight from '#lib/assets/playground/jack-light.svg'
     import OracleOverlay from '#lib/components/OracleOverlay.svelte';
     import { gsap } from 'gsap';
+    import { prefersReducedMotion } from 'svelte/motion';
 
     let overlayOpen = $state(false);
 
@@ -19,7 +20,7 @@
     const PUSH = 120;
     function evadeMove(e: PointerEvent) {
         if (e.pointerType !== 'mouse') return;
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (prefersReducedMotion.current) return;
         const card = e.currentTarget as HTMLElement;
         const img = card.querySelector<HTMLElement>('[data-evade]');
         if (!img) return;
@@ -50,7 +51,7 @@
     }
 
     function drainIn(e: PointerEvent) {
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (prefersReducedMotion.current) return;
         gsap.to(e.currentTarget as HTMLElement, {
             rotation: 620,
             scale: 0,
@@ -76,10 +77,9 @@
     }
 
     let bocaAlt = $state(false);
-    // While the pointer is over the card, the switch holds still.
     let bocaHover = $state(false);
     $effect(() => {
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (prefersReducedMotion.current) return;
         const id = setInterval(() => {
             if (!bocaHover) bocaAlt = !bocaAlt;
         }, 1500);
@@ -114,8 +114,8 @@
         </button>
         <OracleOverlay bind:open={overlayOpen} />
         <div role="presentation" onpointerenter={() => (bocaHover = true)} onpointerleave={() => (bocaHover = false)} class="p-5 border-[0.8px] border-linea {bocaAlt ? 'bg-apex-mutare-sanguisuga-hover text-apex-mutare-sanguisuga-opus-hover' : 'bg-apex-mutare-sanguisuga text-apex-mutare-sanguisuga-opus'}">
-            <img class="justify-self-center h-50 w-50 {bocaAlt ? 'hidden' : ''}" src={teeth} alt="" />
-            <img class="justify-self-center h-50 w-50 {bocaAlt ? '' : 'hidden'}" src={teethSwitch} alt="" />
+            <img class="mx-auto h-50 w-50 {bocaAlt ? 'hidden' : ''}" src={teeth} alt="" />
+            <img class="mx-auto h-50 w-50 {bocaAlt ? '' : 'hidden'}" src={teethSwitch} alt="" />
             <div class="grid grid-cols-2">
                 <div class="">
                     <p class="text-2xl pt-10">['boka ðel 'djaβlo] · noun</p>
@@ -131,7 +131,7 @@
         </div>
         <div class="grid grid-cols-2 gap-5 max-[777px]:grid-cols-1">
             <div class="p-5 content-end bg-tela border-[0.8px] border-linea">
-                <picture role="presentation" class="block justify-self-center origin-center" onpointerenter={drainIn} onpointerleave={drainOut}>
+                <picture role="presentation" class="block mx-auto w-fit origin-center" onpointerenter={drainIn} onpointerleave={drainOut}>
                     <source srcset={boomDark} media="(prefers-color-scheme: light)" />
                     <img class="block h-50 w-auto" src={boomLight} alt="" />
                 </picture>
@@ -153,17 +153,14 @@
             </div> 
         </div>
        <div class="grid gap-5">
-            <div role="presentation" class="p-5 relative overflow-hidden content-center justify-items-center bg-tela border-[0.8px] border-linea" onpointermove={evadeMove} onpointerleave={evadeReset}>
-                <!-- <img class="justify-self-center h-40 w-40" src={jack} alt="" /> -->
-                <picture class="block justify-self-center" data-evade>
+            <div role="presentation" class="p-5 relative overflow-hidden content-center bg-tela border-[0.8px] border-linea" onpointermove={evadeMove} onpointerleave={evadeReset}>
+                <picture class="block mx-auto w-fit" data-evade>
                     <source srcset={jackDark} media="(prefers-color-scheme: light)" />
                     <img class="block h-50 w-auto" src={jackLight} alt="" />
                 </picture>
-                <p class="pt-5 text-opus italic">jack of all trades? not 'round here partner</p>
+                <p class="pt-5 text-opus italic text-center">jack of all trades? not 'round here partner</p>
             </div>
        </div>
-    
-        
     </div>
 </section>
 

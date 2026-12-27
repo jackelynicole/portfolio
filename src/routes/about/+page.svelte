@@ -1,5 +1,5 @@
 <script lang="ts">
-  import aboutHero from '#lib/assets/branding/about-hero.png';
+  import aboutHero from '#lib/assets/branding/about-hero.webp';
   import lilyLight from '#lib/assets/branding/lilyOfTheValley-Light.svg';
   import lilyDark from '#lib/assets/branding/lilyOfTheValley-Dark.svg';
   import jackelyn from '#lib/assets/jnt.svg'

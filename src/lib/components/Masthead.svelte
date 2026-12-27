@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Weather } from '../data/weather.ts';
+  import ArrowLink from './ArrowLink.svelte';
   import Clock from './Clock.svelte';
   import TickerLine, { type Quote } from './TickerLine.svelte';
   
@@ -41,11 +42,5 @@
   <h2 class="text-5xl font-medium italic max-[555px]:text-3xl text-opus-illumina">
     {headline}
   </h2>
-  <a
-    href="/about"
-    class="group flex items-center uppercase text-sm leading-1.5 text-umbra hover:text-opus-illumina"
-  >
-    <span class="group-hover:underline group-hover:italic">Continued on about page</span>
-    <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
-  </a>
+  <ArrowLink href="/about" label="Continued on about page" />
 </section>

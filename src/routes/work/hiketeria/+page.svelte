@@ -1,5 +1,5 @@
 <script lang="ts">
-  import hiketeria from '#lib/assets/hero-images/hiketeria.svg';
+  import hiketeria from '#lib/assets/hero-images/hiketeria.webp';
   import PageHeader from '../../../lib/components/PageHeader.svelte';
 </script>
 

@@ -1,20 +1,20 @@
 <script lang="ts">
-    import wayneMetro from '#lib/assets/hero-images/wayne-metro.svg'
-    import wmInitial from '#lib/assets/wayne-metro/wm-initial.svg'
-    import sc1 from '#lib/assets/wayne-metro/wm-sc-1.svg'
-    import sc2 from '#lib/assets/wayne-metro/wm-sc-2.svg'
-    import wmVp from '#lib/assets/wayne-metro/wm-vp.svg'
-    import claudia from '#lib/assets/wayne-metro/claudia.svg'
-    import sam from '#lib/assets/wayne-metro/sam.svg'
-    import wmSWOT from '#lib/assets/wayne-metro/wm-swot.svg'
-    import wmTask from '#lib/assets/wayne-metro/wm-task-flow.svg'
+    import wayneMetro from '#lib/assets/hero-images/wayne-metro.webp'
+    import wmInitial from '#lib/assets/wayne-metro/wm-initial.webp'
+    import sc1 from '#lib/assets/wayne-metro/wm-sc-1.webp'
+    import sc2 from '#lib/assets/wayne-metro/wm-sc-2.webp'
+    import wmVp from '#lib/assets/wayne-metro/wm-vp.webp'
+    import claudia from '#lib/assets/wayne-metro/claudia.webp'
+    import sam from '#lib/assets/wayne-metro/sam.webp'
+    import wmSWOT from '#lib/assets/wayne-metro/wm-swot.webp'
+    import wmTask from '#lib/assets/wayne-metro/wm-task-flow.webp'
     import wmSG from '#lib/assets/wayne-metro/wm-sg.svg'
-    import wmHome from '#lib/assets/wayne-metro/wm-home.svg'
-    import wmMap from '#lib/assets/wayne-metro/wm-map.svg'
-    import wmProfile from '#lib/assets/wayne-metro/wm-profile.svg'
-    import wmTestimonial from '#lib/assets/wayne-metro/wm-testimonials.svg'
-    import wmArticle from '#lib/assets/wayne-metro/wm-article.svg'
-    import wmSaved from '#lib/assets/wayne-metro/wm-saved.svg'
+    import wmHome from '#lib/assets/wayne-metro/wm-home.webp'
+    import wmMap from '#lib/assets/wayne-metro/wm-map.webp'
+    import wmProfile from '#lib/assets/wayne-metro/wm-profile.webp'
+    import wmTestimonial from '#lib/assets/wayne-metro/wm-testimonials.webp'
+    import wmArticle from '#lib/assets/wayne-metro/wm-article.webp'
+    import wmSaved from '#lib/assets/wayne-metro/wm-saved.webp'
     import MoreProjects from '#lib/components/MoreProjects.svelte'
     import PageHeader from '../../../lib/components/PageHeader.svelte';
 </script>
@@ -242,42 +242,42 @@
                 <p class="pb-5">This layout strategy promotes intuitive navigation through a well-defined visual hierarchy, ensuring that users can effortlessly access and interact with the services and programs offered by the organization. We aim to facilitate a seamless user experience, enabling users to easily save information and communicate with the organization.</p>
                 <div class="grid grid-cols-3 gap-5 place-content-start max-[888px]:grid-cols-2">
                     <div class="grid content-start gap-2">
-                        <enhanced:img class="border-[0.8px] border-linea" src={wmHome} alt="Home tab" />
+                        <enhanced:img class="border-[0.8px] border-linea" src={wmHome} width="330" height="400" alt="Home tab" />
                         <div class="pt-2 text-lg/5">
                             <p class="font-medium text-xl text-opus-illumina">Home</p>
                             <p>The home screen opens with Wayne Metro's mission statement, followed by featured programs highlighting the most relevant services.</p>
                         </div>
                     </div>
                     <div class="grid content-start gap-2">
-                        <enhanced:img class="border-[0.8px] border-linea" src={wmMap} alt="Map view" />
+                        <enhanced:img class="border-[0.8px] border-linea" src={wmMap} width="330" height="400" alt="Map view" />
                         <div class="pt-2 text-lg/5">
                             <p class="font-medium text-xl text-opus-illumina">Map</p>
                             <p>The map tab shows Wayne Metro's locations and services in a geographic view with a bottom sheet showing location details.</p>
                         </div>
                     </div>
                     <div class="grid content-start gap-2">
-                        <enhanced:img class="border-[0.8px] border-linea" src={wmProfile} alt="User Profile" />
+                        <enhanced:img class="border-[0.8px] border-linea" src={wmProfile} width="330" height="400" alt="User Profile" />
                         <div class="pt-2 text-lg/5">
                             <p class="font-medium text-xl text-opus-illumina">Profile</p>
                             <p>The profile page brings together everything a user has in progress: their messages with Wayne Metro, any forms they have submitted or need to complete, and the option to start a new message.</p>
                         </div>
                     </div>
                     <div class="grid content-start gap-2">
-                        <enhanced:img class="border-[0.8px] border-linea" src={wmTestimonial} alt="WM testimonial" />
+                        <enhanced:img class="border-[0.8px] border-linea" src={wmTestimonial} width="330" height="400" alt="WM testimonial" />
                         <div class="pt-2 text-lg/5">
                             <p class="font-medium text-xl text-opus-illumina">Testimonials</p>
                             <p>The testimonials tab shows how specific programs have helped people in the community. Seeing real outcomes from neighbors in similar situations helps users decide whether a program is right for them.</p>
                         </div>
                     </div>
                     <div class="grid content-start gap-2">
-                        <enhanced:img class="border-[0.8px] border-linea" src={wmArticle} alt="WM article" />
+                        <enhanced:img class="border-[0.8px] border-linea" src={wmArticle} width="330" height="400" alt="WM article" />
                         <div class="pt-2 text-lg/5">
                             <p class="font-medium text-xl text-opus-illumina">Articles</p>
                             <p>Selecting a testimonial opens an article screen with the full story. Each article is written to make the person's experience the focus, so readers can connect with the program's impact in their own words.</p>
                         </div>
                     </div>
                     <div class="grid content-start gap-2">
-                        <enhanced:img class="border-[0.8px] border-linea" src={wmSaved} alt="Profile saved content" />
+                        <enhanced:img class="border-[0.8px] border-linea" src={wmSaved} width="330" height="400" alt="Profile saved content" />
                         <div class="pt-2 text-lg/5">
                             <p class="font-medium text-xl text-opus-illumina">Saved Content</p>
                             <p>On the profile page, users can also see what they've saved, such as testimonials they want to revisit and upcoming events they plan to attend.</p>

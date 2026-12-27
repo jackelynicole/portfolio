@@ -26,7 +26,6 @@ export function drawSpread(deck: Card[], rng: () => number = Math.random): Readi
 
 export const meaningOf = (r: Reading) => (r.reversed ? r.card.meaning_rev : r.card.meaning_up);
 
-// Draws one card per label, without repeats, each independently upright or reversed.
 export type Placed = { label: string; card: Card; reversed: boolean };
 
 export function drawLabelled(deck: Card[], labels: string[], rng: () => number = Math.random): Placed[] {

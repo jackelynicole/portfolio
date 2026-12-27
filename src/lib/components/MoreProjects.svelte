@@ -1,6 +1,7 @@
 <script lang="ts">
     import { page } from '$app/state';
     import { projects, type Project } from '../data/projects';
+    import { shuffled } from '../shuffled';
 
     const COUNT = 2;
 
@@ -10,13 +11,7 @@
 
     $effect(() => {
         const pool = projects.filter((p) => p.slug !== currentSlug);
-
-        for (let i = pool.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [pool[i], pool[j]] = [pool[j], pool[i]];
-        }
-
-        picks = pool.slice(0, COUNT);
+        picks = shuffled(pool).slice(0, COUNT);
     });
 </script>
 

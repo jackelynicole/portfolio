@@ -1,5 +1,6 @@
 <script lang="ts">
   import { tick, untrack } from 'svelte';
+  import { prefersReducedMotion } from 'svelte/motion';
   import { gsap } from 'gsap';
   import { drawLabelled, drawSpread, meaningOf, type Card, type Reading } from '../data/tarot';
   import { dealStacks, interpret, isAce, stackState, STACK_SIZE, type Dealt, type YesNoResult } from '../data/yesno';
@@ -58,7 +59,6 @@
   );
 
   const canContinue = $derived(question.trim().length > 0);
-  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   $effect(() => {
     if (!dialog) return;
@@ -94,7 +94,7 @@
     const nextCard = stacks[i][flipped[i]];
     const target = nextCard.reversed ? 180 : 0;
 
-    if (reduced() || !el) {
+    if (prefersReducedMotion.current || !el) {
       flipped[i] += 1;
       if (el) gsap.set(el, { rotateZ: target });
       return;
@@ -194,7 +194,7 @@
   }
 
   async function shuffleAndCut() {
-    if (reduced() || !shuffleEl) return;
+    if (prefersReducedMotion.current || !shuffleEl) return;
     const piles = shuffleEl.querySelectorAll('.pile');
     await gsap.to(piles, {
       x: () => gsap.utils.random(-24, 24),

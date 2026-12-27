@@ -1,5 +1,6 @@
 import type { Action } from 'svelte/action';
 import type { Texture } from 'three';
+import { prefersReducedMotion } from 'svelte/motion';
 
 const vert = `
   varying vec2 vUvCover;
@@ -35,7 +36,6 @@ const frag = `
     float r = texture2D(uTexture, texCoords + vec2( amt * 0.50 * uPointerX, 0.0)).r;
     float g = texture2D(uTexture, texCoords + vec2( amt * 0.25 * uPointerX, 0.0)).g;
     float b = texture2D(uTexture, texCoords + vec2(-amt * 0.35 * uPointerX, 0.0)).b;
-    // Transparent areas of the art show the background colour instead of black.
     float a = texture2D(uTexture, texCoords).a;
     gl_FragColor = vec4(mix(uBg, vec3(r, g, b), a), 1.0);
   }
@@ -44,7 +44,7 @@ const frag = `
 export const hoverDistort: Action<HTMLElement, { src: string; bg?: string }> = (node, params) => {
   if (
     window.matchMedia('(hover: none)').matches ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    prefersReducedMotion.current
   ) {
     return;
   }
@@ -52,9 +52,15 @@ export const hoverDistort: Action<HTMLElement, { src: string; bg?: string }> = (
   const card = (node.closest('.project-card') as HTMLElement | null) ?? node;
 
   let destroyed = false;
-  let cleanup = () => {};
 
-  (async () => {
+  const stopWaiting = () => {
+    card.removeEventListener('pointerenter', start);
+    card.removeEventListener('focusin', start);
+  };
+  let cleanup = stopWaiting;
+
+  async function start() {
+    stopWaiting();
     const [{ gsap }, THREE] = await Promise.all([import('gsap'), import('three')]);
     if (destroyed) return;
 
@@ -109,18 +115,11 @@ export const hoverDistort: Action<HTMLElement, { src: string; bg?: string }> = (
       node.appendChild(renderer.domElement);
       if (fallbackImg) fallbackImg.style.opacity = '0';
       layout();
+      if (card.matches(':hover, :focus-within')) onEnter();
     });
 
     const resizeObserver = new ResizeObserver(layout);
     resizeObserver.observe(node);
-
-    // const setStrength = (to: number) =>
-    //   gsap.to(uniforms.uStrength, {
-    //     value: to,
-    //     duration: to ? 0.5 : 0.8,
-    //     ease: 'sine.inOut',
-    //     overwrite: true,
-    //   });
 
     const setStrength = (to: number) =>
       gsap.to(uniforms.uStrength, {
@@ -187,7 +186,10 @@ export const hoverDistort: Action<HTMLElement, { src: string; bg?: string }> = (
       renderer.domElement.remove();
       if (fallbackImg) fallbackImg.style.opacity = '';
     };
-  })();
+  }
+
+  card.addEventListener('pointerenter', start);
+  card.addEventListener('focusin', start);
 
   return {
     destroy() {

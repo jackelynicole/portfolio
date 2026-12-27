@@ -1,5 +1,5 @@
 <script lang="ts">
-    import surpriseSurprise from '#lib/assets/hero-images/surprise-surprise.svg';
+    import surpriseSurprise from '#lib/assets/hero-images/surprise-surprise.webp';
     import PageHeader from '../../../lib/components/PageHeader.svelte';
 </script>
 

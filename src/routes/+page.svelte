@@ -1,5 +1,6 @@
 <script lang="ts">
-  import heroHome from '#lib/assets/branding/hero-home.png';
+  import heroHome from '#lib/assets/branding/hero-home.webp';
+  import ArrowLink from '#lib/components/ArrowLink.svelte';
   import Masthead from '#lib/components/Masthead.svelte';
   import ProjectCard from '#lib/components/ProjectCard.svelte';
   import { projects } from '#lib/data/projects.ts';
@@ -32,13 +33,7 @@
     <div class="p-5 bg-tela border-[0.8px] border-linea">
       <div class="flex items-end justify-between">
         <p class="text-2xl font-medium text-opus-illumina">Featured Projects</p>
-        <a
-          href="/work"
-          class="group flex items-center uppercase text-sm text-umbra hover:text-opus-illumina"
-        >
-          <span class="group-hover:underline group-hover:italic">See all work</span>
-          <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
-        </a>
+        <ArrowLink href="/work" label="See all work" />
       </div>
       <div use:revealOnScroll class="grid grid-cols-2 gap-5 pt-2 max-[777px]:grid-cols-1">
         {#each featured as project (project.slug)}
@@ -48,13 +43,7 @@
     </div>
     <div class="p-5 bg-tela border-[0.8px] border-linea">
       <p class="text-subcaput text-opus-illumina font-normal italic">Learn more about the design system behind this site</p>
-      <a
-        href="/work/design-system"
-        class="group flex items-center uppercase text-sm text-umbra hover:text-opus-illumina"
-      >
-        <span class="group-hover:underline group-hover:italic">Go to design system</span>
-        <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
-      </a>
+      <ArrowLink href="/work/design-system" label="Go to design system" />
     </div>
   </div>
 </section>
