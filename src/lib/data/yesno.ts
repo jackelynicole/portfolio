@@ -1,3 +1,4 @@
+import { shuffled } from '../shuffled';
 import type { Card } from './tarot';
 
 // The yes/no spread: shuffle the deck and lay out three stacks of thirteen cards,
@@ -30,15 +31,6 @@ export type YesNoResult = {
 };
 
 export const isAce = (card: Card) => card.type === 'minor' && card.value === 'ace';
-
-function shuffled<T>(items: T[], rng: () => number): T[] {
-  const a = [...items];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 
 // Shuffles the deck and deals three stacks of thirteen, all face down.
 export function dealStacks(deck: Card[], rng: () => number = Math.random): Dealt[][] {

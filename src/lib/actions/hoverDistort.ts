@@ -1,5 +1,6 @@
 import type { Action } from 'svelte/action';
 import type { Texture } from 'three';
+import { prefersReducedMotion } from 'svelte/motion';
 
 const vert = `
   varying vec2 vUvCover;
@@ -44,7 +45,7 @@ const frag = `
 export const hoverDistort: Action<HTMLElement, { src: string; bg?: string }> = (node, params) => {
   if (
     window.matchMedia('(hover: none)').matches ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    prefersReducedMotion.current
   ) {
     return;
   }

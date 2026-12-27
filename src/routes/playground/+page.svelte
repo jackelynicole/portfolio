@@ -12,6 +12,7 @@
     import jackLight from '#lib/assets/playground/jack-light.svg'
     import OracleOverlay from '#lib/components/OracleOverlay.svelte';
     import { gsap } from 'gsap';
+    import { prefersReducedMotion } from 'svelte/motion';
 
     let overlayOpen = $state(false);
 
@@ -19,7 +20,7 @@
     const PUSH = 120;
     function evadeMove(e: PointerEvent) {
         if (e.pointerType !== 'mouse') return;
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (prefersReducedMotion.current) return;
         const card = e.currentTarget as HTMLElement;
         const img = card.querySelector<HTMLElement>('[data-evade]');
         if (!img) return;
@@ -50,7 +51,7 @@
     }
 
     function drainIn(e: PointerEvent) {
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (prefersReducedMotion.current) return;
         gsap.to(e.currentTarget as HTMLElement, {
             rotation: 620,
             scale: 0,
@@ -79,7 +80,7 @@
     // While the pointer is over the card, the switch holds still.
     let bocaHover = $state(false);
     $effect(() => {
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (prefersReducedMotion.current) return;
         const id = setInterval(() => {
             if (!bocaHover) bocaAlt = !bocaAlt;
         }, 1500);

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { prefersReducedMotion } from 'svelte/motion';
 
   let wrapper: HTMLDivElement;
   let shape: HTMLDivElement;
@@ -7,7 +8,6 @@
 
   onMount(() => {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let destroyed = false;
     let cleanup = () => {};
@@ -87,7 +87,7 @@
 
         xTo(e.clientX + OFFSET);
         yTo(e.clientY + OFFSET);
-        if (!reduceMotion) warp(e.clientX - lastX, e.clientY - lastY);
+        if (!prefersReducedMotion.current) warp(e.clientX - lastX, e.clientY - lastY);
 
         lastX = e.clientX;
         lastY = e.clientY;
