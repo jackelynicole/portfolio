@@ -250,8 +250,8 @@
   class="font-thanatos m-auto h-[80dvh] w-[80dvw] overflow-y-auto border-[0.8px] bg-apex-sanguis-surface text-apex-sanguis backdrop:bg-[#4d0b2b84] "
 >
   <div class="relative min-h-full w-full p-10">
-    <button type="button" class="absolute top-5 right-5 z-10" aria-label="Close" onclick={() => (open = false)}>
-      <span class="material-symbols-outlined opacity-80 hover:opacity-100" aria-hidden="true">close</span>
+    <button type="button" class="group absolute top-5 right-5 z-10" aria-label="Close" onclick={() => (open = false)}>
+      <span class="material-symbols-outlined opacity-80 hover:opacity-100 inline-block motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:rotate-90" aria-hidden="true">close</span>
     </button>
 
     <h2 class="pr-10 text-titulus italic font-bold text-apex-sanguis-illumina">Ask the oracles</h2>
