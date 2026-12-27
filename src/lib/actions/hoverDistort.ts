@@ -52,9 +52,15 @@ export const hoverDistort: Action<HTMLElement, { src: string; bg?: string }> = (
   const card = (node.closest('.project-card') as HTMLElement | null) ?? node;
 
   let destroyed = false;
-  let cleanup = () => {};
 
-  (async () => {
+  const stopWaiting = () => {
+    card.removeEventListener('pointerenter', start);
+    card.removeEventListener('focusin', start);
+  };
+  let cleanup = stopWaiting;
+
+  async function start() {
+    stopWaiting();
     const [{ gsap }, THREE] = await Promise.all([import('gsap'), import('three')]);
     if (destroyed) return;
 
@@ -109,6 +115,7 @@ export const hoverDistort: Action<HTMLElement, { src: string; bg?: string }> = (
       node.appendChild(renderer.domElement);
       if (fallbackImg) fallbackImg.style.opacity = '0';
       layout();
+      if (card.matches(':hover, :focus-within')) onEnter();
     });
 
     const resizeObserver = new ResizeObserver(layout);
@@ -187,7 +194,10 @@ export const hoverDistort: Action<HTMLElement, { src: string; bg?: string }> = (
       renderer.domElement.remove();
       if (fallbackImg) fallbackImg.style.opacity = '';
     };
-  })();
+  }
+
+  card.addEventListener('pointerenter', start);
+  card.addEventListener('focusin', start);
 
   return {
     destroy() {
