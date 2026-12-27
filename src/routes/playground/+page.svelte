@@ -1,5 +1,5 @@
 <script lang="ts">
-    import playGround from '#lib/assets/branding/play-hero.png';
+    import playGround from '#lib/assets/branding/play-hero.webp';
     import PageHeader from '../../lib/components/PageHeader.svelte';
     import spiralDark from '#lib/assets/oracles/spiral-dark.svg';
     import spiralLight from '#lib/assets/oracles/spiral-light.svg';

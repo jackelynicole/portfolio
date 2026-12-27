@@ -39,7 +39,7 @@
           {#if project.imageDark}
             <source srcset={project.imageDark} media="(prefers-color-scheme: dark)" />
           {/if}
-          <img class="block h-auto w-full" src={project.image} alt="" />
+          <img class="block h-auto w-full" src={project.image} width="1600" height="900" loading="lazy" alt="" />
         </picture>
       </div>
     {/key}

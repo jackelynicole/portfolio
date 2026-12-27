@@ -1,5 +1,5 @@
 <script lang="ts">
-  import heroHome from '#lib/assets/branding/hero-home.png';
+  import heroHome from '#lib/assets/branding/hero-home.webp';
   import Masthead from '#lib/components/Masthead.svelte';
   import ProjectCard from '#lib/components/ProjectCard.svelte';
   import { projects } from '#lib/data/projects.ts';

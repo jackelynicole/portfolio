@@ -1,6 +1,6 @@
 <script lang="ts">
-	import portfolioLux from '#lib/assets/branding/portfolio-lux.svg';
-  	import portfolioNox from '#lib/assets/branding/portfolio-nox.svg';
+	import portfolioLux from '#lib/assets/branding/portfolio-lux.webp';
+  	import portfolioNox from '#lib/assets/branding/portfolio-nox.webp';
 	import PageHeader from '#lib/components/PageHeader.svelte';
     import MoreProjects from '#lib/components/MoreProjects.svelte'
 	import tokens from '#lib/tokens/tokens.json';

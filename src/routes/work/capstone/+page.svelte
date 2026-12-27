@@ -1,7 +1,7 @@
 <script lang="ts">
-    import capstone from '#lib/assets/hero-images/capstone.svg';
-    import light from '#lib/assets/capstone/light.svg';
-    import dark from '#lib/assets/capstone/dark.svg';
+    import capstone from '#lib/assets/hero-images/capstone.webp';
+    import light from '#lib/assets/capstone/light.webp';
+    import dark from '#lib/assets/capstone/dark.webp';
     import PageHeader from '../../../lib/components/PageHeader.svelte';
     import MoreProjects from '#lib/components/MoreProjects.svelte'
     import { projects } from '#lib/data/projects.ts';
