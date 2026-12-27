@@ -14,10 +14,17 @@
   --color-nox-650: #3c352a;
   --color-nox-700: #363537;
   --color-nox-750: #282723;
+  --color-sanguis-50: #f5eaef;
   --color-sanguis-200: #e0afc6;
   --color-sanguis-600: #80194b;
+  --color-sanguis-750: #4d0e2c;
+  --color-aurum-300: #e79435;
+  --color-cruentus-200: #b6a4c0;
+  --color-cruentus-600: #642752;
+  --color-caesius-200: #a6e4fe;
   --font-cormorant: "Cormorant Garamond", serif;
   --font-jost: Jost, sans-serif;
+  --font-thanatos: thanatos-variable, sans-serif;
   /* role */
   --color-pagina-lux: #d9d9d9;
   --color-pagina-nox: #282723;
@@ -39,6 +46,12 @@
   --color-mutare-opus-nox: #3c352a;
   --color-apex-sanguis-lux: #e0afc6;
   --color-apex-sanguis-nox: #80194b;
+  --color-apex-sanguis-illumina-lux: #f5eaef;
+  --color-apex-sanguis-illumina-nox: #4d0e2c;
+  --color-apex-sanguis-surface-light: #e0afc6;
+  --color-apex-sanguis-surface-dark: #80194b;
+  --color-apex-sanguis-ink-light: #4d0e2c;
+  --color-apex-sanguis-ink-dark: #f5eaef;
   --text-titulus: 3rem;
   --text-titulus--line-height: 1;
   --text-citatio: 2.25rem;
@@ -55,6 +68,10 @@
   --text-minor--line-height: 1.5;
   --text-signum: 0.875rem;
   --text-signum--line-height: 1.429;
+  --color-apex-mutare-sanguisuga: #e79435;
+  --color-apex-mutare-sanguisuga-hover: #642752;
+  --color-apex-mutare-sanguisuga-opus: #363537;
+  --color-apex-mutare-sanguisuga-opus-hover: #a6e4fe;
   --color-pagina: light-dark(#d9d9d9, #282723);
   --color-tela: light-dark(#e9e8e5e6, #3e3a36e6);
   --color-charta: light-dark(#e9e8e5, #3e3a36);
@@ -65,6 +82,11 @@
   --color-mutare: light-dark(#282723, #d8cdb9);
   --color-mutare-opus: light-dark(#cfcabd, #3c352a);
   --color-apex-sanguis: light-dark(#80194b, #e0afc6);
+  --color-apex-sanguis-illumina: light-dark(#4d0e2c, #f5eaef);
+  --color-apex-sanguis-surface: light-dark(#e0afc6, #80194b);
+  --color-apex-sanguis-ink: light-dark(#4d0e2c, #f5eaef);
+  --color-apex-sanguis-mutare: light-dark(#e0afc6, #80194b);
+  --color-apex-sanguis-mutare-opus: light-dark(#4d0e2c, #f5eaef);
 }
 
 :root {

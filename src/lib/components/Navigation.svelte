@@ -7,7 +7,9 @@
   const links = [
     { href: '/', label: 'Home' },
     { href: '/work', label: 'Work' },
+    { href: '/playground', label: 'Playground' },
     { href: '/about', label: 'About' },
+    { href: 'mailto:toral.jackelyn@gmail.com', label: 'Contact' },
   ];
 
   let workOpen = $state(false);
@@ -54,7 +56,7 @@
     <div class="nav-menu-link flex flex-col whitespace-nowrap">
       {#each links as link (link.href)}
         {#if link.href === '/work'}
-          <a class="nav-item block  px-5 py-5 sidebar:hidden max-[555px]:py-4" href={link.href}>{link.label}</a>
+          <a class="nav-item block  px-5 py-5 sidebar:hidden max-[555px]:py-4 max-[555px]:border-b-[0.8px] max-[555px]:border-linea" href={link.href}>{link.label}</a>
           <div class="hidden w-full sidebar:block">
             <button
               type="button"
@@ -73,7 +75,7 @@
 
             <div
               id="work-menu"
-              class="grid transition-[grid-template-rows] duration-300"
+              class="grid transition-[grid-template-rows] duration-300 border-b-[0.8px] border-linea"
               class:grid-rows-[0fr]={!workOpen}
               class:grid-rows-[1fr]={workOpen}
               inert={!workOpen}
@@ -85,27 +87,27 @@
                     <span>Archive</span>
                   </a>
                 </li>
-                {#each projects as project, i (project.slug)}
-                  <li class="border-t-[0.8px] border-t-linea">
-                    <a class="nav-item grid grid-cols-[2rem_1fr] gap-x-2 px-5 py-3 hover:italic" href={`/work/${project.slug}`}>
-                      <span class="font-light opacity-80">({i + 1})</span>
-                      <span>
-                        {project.name}
-                        <span class="block text-sm font-light opacity-80">{project.label}</span>
-                      </span>
-                    </a>
-                  </li>
-                {/each}
+                <div class="not-last:border-b-[0.8px] border-linea">
+                  {#each projects as project, i (project.slug)}
+                    <li class="border-t-[0.8px] border-t-linea">
+                      <a class="nav-item grid grid-cols-[2rem_1fr] gap-x-2 px-5 py-3 hover:italic" href={`/work/${project.slug}`}>
+                        <span class="font-light opacity-80">({i + 1})</span>
+                        <span>
+                          {project.name}
+                          <span class="block text-sm font-light opacity-80">{project.label}</span>
+                        </span>
+                      </a>
+                    </li>
+                  {/each}
+                </div>
               </ol>
             </div>
           </div>
         {:else}
-          <a class="nav-item block border-y-[0.8px] border-y-linea px-5 py-5 max-[555px]:py-4 hover:italic" href={link.href}>{link.label}</a>
+          <a class="nav-item block first-of-type:border-t-[0.8px] border-b-[0.8px] border-b-linea px-5 py-5 max-[555px]:py-4 hover:italic" href={link.href}>{link.label}</a>
         {/if}
       {/each}
     </div>
-
-    <a class="nav-item block border-b-[0.8px] px-5 py-5 max-[555px]:py-4 hover:italic" href="mailto:toral.jackelyn@gmail.com">Contact</a>
   </div>
 
   <picture>
