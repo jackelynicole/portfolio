@@ -36,7 +36,6 @@ const frag = `
     float r = texture2D(uTexture, texCoords + vec2( amt * 0.50 * uPointerX, 0.0)).r;
     float g = texture2D(uTexture, texCoords + vec2( amt * 0.25 * uPointerX, 0.0)).g;
     float b = texture2D(uTexture, texCoords + vec2(-amt * 0.35 * uPointerX, 0.0)).b;
-    // Transparent areas of the art show the background colour instead of black.
     float a = texture2D(uTexture, texCoords).a;
     gl_FragColor = vec4(mix(uBg, vec3(r, g, b), a), 1.0);
   }
@@ -121,14 +120,6 @@ export const hoverDistort: Action<HTMLElement, { src: string; bg?: string }> = (
 
     const resizeObserver = new ResizeObserver(layout);
     resizeObserver.observe(node);
-
-    // const setStrength = (to: number) =>
-    //   gsap.to(uniforms.uStrength, {
-    //     value: to,
-    //     duration: to ? 0.5 : 0.8,
-    //     ease: 'sine.inOut',
-    //     overwrite: true,
-    //   });
 
     const setStrength = (to: number) =>
       gsap.to(uniforms.uStrength, {

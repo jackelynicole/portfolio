@@ -12,7 +12,6 @@
   const noop = (_node: HTMLElement, _params?: { src: string }) => {};
   const distortAction = $derived(distort ? hoverDistort : noop);
 
-  // Follows the system colour scheme, like the light-dark() colour tokens.
   let prefersDark = $state(false);
   $effect(() => {
     const query = window.matchMedia('(prefers-color-scheme: dark)');
@@ -22,14 +21,12 @@
     return () => query.removeEventListener('change', onChange);
   });
 
-  // The image the hover distortion should use: the dark one when it's showing.
   const distortSrc = $derived(prefersDark && project.imageDark ? project.imageDark : project.image);
 </script>
 
 <section class="project-card flex flex-col bg-charta text-nox-650 dark:text-lux-250 border-[0.8px] border-linea">
   <a class="" href={`/work/${project.slug}`} data-cursor="Read more on {project.name}">
   {#if project.image}
-    <!-- Re-run the distortion when the scheme changes, so its texture matches the image shown. -->
     {#key distortSrc}
       <div
         class="project-card-image relative overflow-hidden"
@@ -56,7 +53,6 @@
   </div>
   </a>
 </section>
-
 
 <style>
   .project-card-image {

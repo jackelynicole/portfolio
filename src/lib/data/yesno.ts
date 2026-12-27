@@ -1,15 +1,6 @@
 import { shuffled } from '../shuffled';
 import type { Card } from './tarot';
 
-// The yes/no spread: shuffle the deck and lay out three stacks of thirteen cards,
-// left to right. Each stack is flipped one card at a time. A stack is finished when
-// its card is an ace (the ace ends it) or when all thirteen cards are up. The aces
-// decide the answer:
-//   1 ace:   upright = yes, reversed = no
-//   2 aces:  left = immediate outcome, right = final outcome
-//   3 aces:  yes
-//   0 aces:  no clear answer
-
 export const STACK_SIZE = 13;
 
 export type Dealt = { card: Card; reversed: boolean };
@@ -40,7 +31,6 @@ export function dealStacks(deck: Card[], rng: () => number = Math.random): Dealt
   );
 }
 
-// Where a stack stands once `flipped` of its cards are face up.
 export function stackState(stack: Dealt[], flipped: number): { done: boolean; endedBy?: 'ace' | 'thirteen' } {
   if (flipped === 0) return { done: false };
   if (isAce(stack[flipped - 1].card)) return { done: true, endedBy: 'ace' };
@@ -48,7 +38,6 @@ export function stackState(stack: Dealt[], flipped: number): { done: boolean; en
   return { done: false };
 }
 
-// Turns three finished piles into the answer.
 export function interpret(piles: Pile[]): YesNoResult {
   const aces: AceHit[] = piles
     .filter((p) => p.endedBy === 'ace')
@@ -94,7 +83,6 @@ export function interpret(piles: Pile[]): YesNoResult {
     };
   }
 
-  // Three aces, typically yes, whatever their orientation.
   return {
     piles,
     aces,

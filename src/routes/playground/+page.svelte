@@ -77,7 +77,6 @@
     }
 
     let bocaAlt = $state(false);
-    // While the pointer is over the card, the switch holds still.
     let bocaHover = $state(false);
     $effect(() => {
         if (prefersReducedMotion.current) return;
@@ -155,7 +154,6 @@
         </div>
        <div class="grid gap-5">
             <div role="presentation" class="p-5 relative overflow-hidden content-center bg-tela border-[0.8px] border-linea" onpointermove={evadeMove} onpointerleave={evadeReset}>
-                <!-- <img class="justify-self-center h-40 w-40" src={jack} alt="" /> -->
                 <picture class="block mx-auto w-fit" data-evade>
                     <source srcset={jackDark} media="(prefers-color-scheme: light)" />
                     <img class="block h-50 w-auto" src={jackLight} alt="" />
@@ -163,8 +161,6 @@
                 <p class="pt-5 text-opus italic text-center">jack of all trades? not 'round here partner</p>
             </div>
        </div>
-    
-        
     </div>
 </section>
 
