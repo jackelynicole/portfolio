@@ -115,8 +115,8 @@
         </button>
         <OracleOverlay bind:open={overlayOpen} />
         <div role="presentation" onpointerenter={() => (bocaHover = true)} onpointerleave={() => (bocaHover = false)} class="p-5 border-[0.8px] border-linea {bocaAlt ? 'bg-apex-mutare-sanguisuga-hover text-apex-mutare-sanguisuga-opus-hover' : 'bg-apex-mutare-sanguisuga text-apex-mutare-sanguisuga-opus'}">
-            <img class="justify-self-center h-50 w-50 {bocaAlt ? 'hidden' : ''}" src={teeth} alt="" />
-            <img class="justify-self-center h-50 w-50 {bocaAlt ? '' : 'hidden'}" src={teethSwitch} alt="" />
+            <img class="mx-auto h-50 w-50 {bocaAlt ? 'hidden' : ''}" src={teeth} alt="" />
+            <img class="mx-auto h-50 w-50 {bocaAlt ? '' : 'hidden'}" src={teethSwitch} alt="" />
             <div class="grid grid-cols-2">
                 <div class="">
                     <p class="text-2xl pt-10">['boka ðel 'djaβlo] · noun</p>
@@ -132,7 +132,7 @@
         </div>
         <div class="grid grid-cols-2 gap-5 max-[777px]:grid-cols-1">
             <div class="p-5 content-end bg-tela border-[0.8px] border-linea">
-                <picture role="presentation" class="block justify-self-center origin-center" onpointerenter={drainIn} onpointerleave={drainOut}>
+                <picture role="presentation" class="block mx-auto w-fit origin-center" onpointerenter={drainIn} onpointerleave={drainOut}>
                     <source srcset={boomDark} media="(prefers-color-scheme: light)" />
                     <img class="block h-50 w-auto" src={boomLight} alt="" />
                 </picture>
@@ -154,13 +154,13 @@
             </div> 
         </div>
        <div class="grid gap-5">
-            <div role="presentation" class="p-5 relative overflow-hidden content-center justify-items-center bg-tela border-[0.8px] border-linea" onpointermove={evadeMove} onpointerleave={evadeReset}>
+            <div role="presentation" class="p-5 relative overflow-hidden content-center bg-tela border-[0.8px] border-linea" onpointermove={evadeMove} onpointerleave={evadeReset}>
                 <!-- <img class="justify-self-center h-40 w-40" src={jack} alt="" /> -->
-                <picture class="block justify-self-center" data-evade>
+                <picture class="block mx-auto w-fit" data-evade>
                     <source srcset={jackDark} media="(prefers-color-scheme: light)" />
                     <img class="block h-50 w-auto" src={jackLight} alt="" />
                 </picture>
-                <p class="pt-5 text-opus italic">jack of all trades? not 'round here partner</p>
+                <p class="pt-5 text-opus italic text-center">jack of all trades? not 'round here partner</p>
             </div>
        </div>
     
