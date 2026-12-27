@@ -5,7 +5,7 @@
 Personal portfolio for my UX/UI design research and product strategy work. Developed using Svelte.
 
 <img src="static/home-page.svg" alt="Portfolio home page with newspaper-style masthead">
-**Live Site:** https://jackelyntoral.com
+Live Site: https://jackelyntoral.com
 
 ## Frameworks
 
@@ -23,6 +23,7 @@ GSAP
 Open-Meteo
 FRED 
 FMP
+TarotAPI
 ```
 
 ## Getting Started
