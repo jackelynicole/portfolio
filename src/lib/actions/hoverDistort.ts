@@ -22,6 +22,7 @@ const frag = `
   uniform float uTime;
   uniform float uPointerX;  
   uniform float uStrength;  
+  uniform vec3 uBg;
   varying vec2 vUvCover;
 
   void main() {
@@ -34,11 +35,13 @@ const frag = `
     float r = texture2D(uTexture, texCoords + vec2( amt * 0.50 * uPointerX, 0.0)).r;
     float g = texture2D(uTexture, texCoords + vec2( amt * 0.25 * uPointerX, 0.0)).g;
     float b = texture2D(uTexture, texCoords + vec2(-amt * 0.35 * uPointerX, 0.0)).b;
-    gl_FragColor = vec4(r, g, b, 1.0);
+    // Transparent areas of the art show the background colour instead of black.
+    float a = texture2D(uTexture, texCoords).a;
+    gl_FragColor = vec4(mix(uBg, vec3(r, g, b), a), 1.0);
   }
 `;
 
-export const hoverDistort: Action<HTMLElement, { src: string }> = (node, params) => {
+export const hoverDistort: Action<HTMLElement, { src: string; bg?: string }> = (node, params) => {
   if (
     window.matchMedia('(hover: none)').matches ||
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -73,6 +76,10 @@ export const hoverDistort: Action<HTMLElement, { src: string }> = (node, params)
       uTime: { value: 0 },
       uPointerX: { value: 0 },
       uStrength: { value: 0 },
+      uBg: (() => {
+        const c = new THREE.Color(params.bg ?? '#000000');
+        return { value: new THREE.Vector3(c.r, c.g, c.b) };
+      })(),
     };
 
     const mat = new THREE.ShaderMaterial({

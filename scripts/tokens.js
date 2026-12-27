@@ -56,6 +56,14 @@ for (const section of ['primitive', 'role']) {
 }
 
 theme.push();
+// Hover switches: a resting value and a hover value, as --color-<name> and --color-<name>-hover.
+walk(tokens.state, (name, node) => {
+  const rest = resolve(lookup(node.$value.rest.slice(1, -1)));
+  const hover = resolve(lookup(node.$value.hover.slice(1, -1)));
+  theme.push(`  --color-${name}: ${rest};`);
+  theme.push(`  --color-${name}-hover: ${hover};`);
+});
+
 walk(tokens.pair, (name, node) => {
   const light = resolve(lookup(node.$value.light.slice(1, -1)));
   const dark = resolve(lookup(node.$value.dark.slice(1, -1)));

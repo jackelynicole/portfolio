@@ -22,6 +22,19 @@ body {
   line-height: 1.2;
 }
 
+/* Thanatos (Typekit): optical size 8 by default. Its weight comes from font-weight,
+   so Tailwind's font-thin ... font-bold classes work. The base layer keeps those
+   utilities able to override the default of 100. */
+@layer base {
+  .font-thanatos {
+    font-weight: 100;
+  }
+}
+
+.font-thanatos {
+  font-variation-settings: "opsz" 8;
+}
+
 .material-symbols-outlined {
   font-variation-settings:
   'FILL' 0,
